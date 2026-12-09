@@ -6,6 +6,8 @@ date: 2026-12-09
 updated: 2026-12-09
 categories: ["Workout > Stress Management / Healthy Lifestyle", "Workout > Beginner / Getting Started"]
 tags: ["return to training", "isolation", "recovery", "mpox", "gentle exercise"]
+image: "/images/blog/staying-active-while-unwell-and-returning-to-training.jpg"
+imageAlt: "An older man in a green T-shirt doing a gentle side stretch on a mat in a bright living room."
 status: published
 keyTakeaways:
   - "If public health or your doctor asks you to isolate, follow their advice first. Training can wait."

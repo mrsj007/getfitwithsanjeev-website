@@ -405,6 +405,64 @@
       }
     ]
   },
+  "/images/blog/gym-hygiene-habits-for-shared-training-spaces.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "webp": [
+      {
+        "w": 480,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-480.webp"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-768.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-1600.webp"
+      }
+    ],
+    "avif": [
+      {
+        "w": 480,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-480.avif"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-768.avif"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-1200.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-1600.avif"
+      }
+    ],
+    "fallback": [
+      {
+        "w": 480,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-480.jpg"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-768.jpg"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/gym-hygiene-habits-for-shared-training-spaces.jpg"
+      }
+    ]
+  },
   "/images/blog/mobility-for-desk-workers.jpg": {
     "width": 1600,
     "height": 1067,
@@ -460,6 +518,64 @@
       {
         "w": 1600,
         "src": "/images/blog/mobility-for-desk-workers.jpg"
+      }
+    ]
+  },
+  "/images/blog/mpox-toronto-outbreak-what-active-people-should-know.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "webp": [
+      {
+        "w": 480,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-480.webp"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-768.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-1600.webp"
+      }
+    ],
+    "avif": [
+      {
+        "w": 480,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-480.avif"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-768.avif"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-1200.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-1600.avif"
+      }
+    ],
+    "fallback": [
+      {
+        "w": 480,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-480.jpg"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-768.jpg"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/mpox-toronto-outbreak-what-active-people-should-know.jpg"
       }
     ]
   },
@@ -664,6 +780,64 @@
       {
         "w": 1600,
         "src": "/images/blog/staying-active-during-pregnancy.jpg"
+      }
+    ]
+  },
+  "/images/blog/staying-active-while-unwell-and-returning-to-training.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "webp": [
+      {
+        "w": 480,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-480.webp"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-768.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-1600.webp"
+      }
+    ],
+    "avif": [
+      {
+        "w": 480,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-480.avif"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-768.avif"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-1200.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-1600.avif"
+      }
+    ],
+    "fallback": [
+      {
+        "w": 480,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-480.jpg"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-768.jpg"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/staying-active-while-unwell-and-returning-to-training.jpg"
       }
     ]
   },

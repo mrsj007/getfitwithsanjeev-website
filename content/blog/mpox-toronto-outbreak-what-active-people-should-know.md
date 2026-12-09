@@ -6,6 +6,8 @@ date: 2026-12-09
 updated: 2026-12-09
 categories: ["Workout > Stress Management / Healthy Lifestyle"]
 tags: ["mpox", "Toronto", "public health", "gym hygiene", "healthy lifestyle"]
+image: "/images/blog/mpox-toronto-outbreak-what-active-people-should-know.jpg"
+imageAlt: "A smiling woman in black athletic wear jogging outdoors on a bright paved path."
 status: published
 keyTakeaways:
   - "Toronto Public Health declared an mpox outbreak on December 7, 2026, with 113 confirmed cases since September 1. The Public Health Agency of Canada says the overall risk to Canadians remains low."

@@ -6,6 +6,8 @@ date: 2026-12-09
 updated: 2026-12-09
 categories: ["Workout > Stress Management / Healthy Lifestyle"]
 tags: ["gym hygiene", "mpox", "healthy habits", "shared spaces", "staying well"]
+image: "/images/blog/gym-hygiene-habits-for-shared-training-spaces.jpg"
+imageAlt: "A water bottle, small white cloth and jump rope handles laid out on a dark gym mat."
 status: published
 keyTakeaways:
   - "A few small habits make shared training spaces more comfortable for everyone, in any season."

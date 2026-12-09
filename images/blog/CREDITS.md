@@ -129,3 +129,28 @@ These photos are free to use, including for commercial use. Attribution is not r
 - Page: https://www.pexels.com/photo/colorful-fresh-market-produce-arrangement-28937147/
 - Photographer: Patricia Barrios Jaime
 - Licence: Pexels Licence (https://www.pexels.com/license/)
+
+## mpox-toronto-outbreak-what-active-people-should-know.jpg
+
+- File: `images/blog/mpox-toronto-outbreak-what-active-people-should-know.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/happy-woman-in-black-active-wear-running-on-park-8770417/
+- Photographer: Gustavo Fring
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+
+## gym-hygiene-habits-for-shared-training-spaces.jpg
+
+- File: `images/blog/gym-hygiene-habits-for-shared-training-spaces.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/workout-equipment-on-black-yoga-mat-8032758/
+- Photographer: MART PRODUCTION
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+
+## staying-active-while-unwell-and-returning-to-training.jpg
+
+- File: `images/blog/staying-active-while-unwell-and-returning-to-training.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/an-elderly-man-doing-exercise-7530370/
+- Photographer: Mikhail Nilov
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+
