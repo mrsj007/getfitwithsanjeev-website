@@ -220,6 +220,12 @@ html.page-bmi {
   color: var(--text);
 }
 
+.bmi-unit-sync-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
 .bmi-imperial-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

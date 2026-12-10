@@ -194,6 +194,153 @@ import relatedData from "./content/bmr/related.json";
   let units = "metric";
   let lastResult = null;
   let keyboardSubmit = false;
+  /** Metric is the single source of truth for height and weight. */
+  const measure = {
+    cm: NaN,
+    kg: NaN,
+    heightSide: "metric",
+    weightSide: "metric",
+  };
+
+  function round1(n) {
+    return Math.round(n * 10) / 10;
+  }
+
+  function format1(n) {
+    return String(round1(n));
+  }
+
+  function fieldNumber(el) {
+    if (!el) return { empty: true, value: NaN };
+    const raw = String(el.value || "").trim();
+    if (!raw || raw === "-" || raw === "." || raw === "-.") return { empty: !raw, value: NaN };
+    const value = Number(raw);
+    return { empty: false, value: value };
+  }
+
+  function writeIfIdle(el, value) {
+    if (!el || document.activeElement === el) return;
+    el.value = value;
+  }
+
+  function clearIfIdle(el) {
+    writeIfIdle(el, "");
+  }
+
+  function resetMeasure() {
+    measure.cm = NaN;
+    measure.kg = NaN;
+    measure.heightSide = "metric";
+    measure.weightSide = "metric";
+  }
+
+  function cmToFeetInches(cm) {
+    const totalIn = cm / CM_PER_IN;
+    let ft = Math.floor(totalIn / 12);
+    let inches = round1(totalIn - ft * 12);
+    if (inches >= 12) {
+      ft += 1;
+      inches = 0;
+    }
+    return { ft: ft, inches: inches };
+  }
+
+  function syncHeightFromMetric() {
+    const reading = fieldNumber(heightCm);
+    measure.heightSide = "metric";
+    if (reading.empty || !Number.isFinite(reading.value) || reading.value <= 0) {
+      measure.cm = NaN;
+      clearIfIdle(heightFt);
+      clearIfIdle(heightIn);
+      return;
+    }
+    measure.cm = reading.value;
+    const parts = cmToFeetInches(measure.cm);
+    writeIfIdle(heightFt, String(parts.ft));
+    writeIfIdle(heightIn, format1(parts.inches));
+  }
+
+  function syncHeightFromImperial() {
+    const ftReading = fieldNumber(heightFt);
+    const inReading = fieldNumber(heightIn);
+    measure.heightSide = "imperial";
+    const ftEmpty = ftReading.empty;
+    const inEmpty = inReading.empty;
+    if (ftEmpty && inEmpty) {
+      measure.cm = NaN;
+      clearIfIdle(heightCm);
+      return;
+    }
+    const ft = ftEmpty ? 0 : ftReading.value;
+    const inches = inEmpty ? 0 : inReading.value;
+    if (
+      (!ftEmpty && (!Number.isFinite(ft) || ft < 0)) ||
+      (!inEmpty && (!Number.isFinite(inches) || inches < 0))
+    ) {
+      measure.cm = NaN;
+      clearIfIdle(heightCm);
+      return;
+    }
+    const totalIn = ft * 12 + inches;
+    if (!(totalIn > 0)) {
+      measure.cm = NaN;
+      clearIfIdle(heightCm);
+      return;
+    }
+    measure.cm = totalIn * CM_PER_IN;
+    writeIfIdle(heightCm, format1(measure.cm));
+  }
+
+  function syncWeightFromMetric() {
+    const reading = fieldNumber(weightKg);
+    measure.weightSide = "metric";
+    if (reading.empty || !Number.isFinite(reading.value) || reading.value <= 0) {
+      measure.kg = NaN;
+      clearIfIdle(weightLb);
+      return;
+    }
+    measure.kg = reading.value;
+    writeIfIdle(weightLb, format1(measure.kg / KG_PER_LB));
+  }
+
+  function syncWeightFromImperial() {
+    const reading = fieldNumber(weightLb);
+    measure.weightSide = "imperial";
+    if (reading.empty || !Number.isFinite(reading.value) || reading.value <= 0) {
+      measure.kg = NaN;
+      clearIfIdle(weightKg);
+      return;
+    }
+    measure.kg = reading.value * KG_PER_LB;
+    writeIfIdle(weightKg, format1(measure.kg));
+  }
+
+  function fillMissingUnitsFromMeasure() {
+    if (Number.isFinite(measure.cm) && measure.cm > 0) {
+      if (measure.heightSide === "imperial") writeIfIdle(heightCm, format1(measure.cm));
+      else {
+        const parts = cmToFeetInches(measure.cm);
+        writeIfIdle(heightFt, String(parts.ft));
+        writeIfIdle(heightIn, format1(parts.inches));
+      }
+    }
+    if (Number.isFinite(measure.kg) && measure.kg > 0) {
+      if (measure.weightSide === "imperial") writeIfIdle(weightKg, format1(measure.kg));
+      else writeIfIdle(weightLb, format1(measure.kg / KG_PER_LB));
+    }
+  }
+
+  function bindUnitSync() {
+    function on(el, handler) {
+      if (!el) return;
+      el.addEventListener("input", handler);
+    }
+    on(heightCm, syncHeightFromMetric);
+    on(heightFt, syncHeightFromImperial);
+    on(heightIn, syncHeightFromImperial);
+    on(weightKg, syncWeightFromMetric);
+    on(weightLb, syncWeightFromImperial);
+  }
 
   /* ───── Inputs ───── */
 
@@ -215,13 +362,10 @@ import relatedData from "./content/bmr/related.json";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
       btn.classList.toggle("is-active", active);
     });
-    metricFields.hidden = units !== "metric";
-    imperialFields.hidden = units !== "imperial";
-    [heightCm, weightKg].forEach(function (el) {
-      el.disabled = units !== "metric";
-    });
-    [heightFt, heightIn, weightLb].forEach(function (el) {
-      el.disabled = units !== "imperial";
+    metricFields.hidden = false;
+    imperialFields.hidden = false;
+    [heightCm, weightKg, heightFt, heightIn, weightLb].forEach(function (el) {
+      el.disabled = false;
     });
   }
 
@@ -232,13 +376,27 @@ import relatedData from "./content/bmr/related.json";
   });
 
   function toMetric() {
-    if (units === "metric") {
-      return { cm: parseFloat(heightCm.value), kg: parseFloat(weightKg.value) };
+    let cm = measure.cm;
+    let kg = measure.kg;
+    if (!Number.isFinite(cm)) {
+      if (measure.heightSide === "imperial") {
+        const ft = parseFloat(heightFt.value);
+        const inches = parseFloat(heightIn.value);
+        const converted = imperialToMetric(Number.isFinite(ft) ? ft : 0, Number.isFinite(inches) ? inches : 0, 0);
+        cm = converted.cm > 0 ? converted.cm : NaN;
+      } else {
+        cm = parseFloat(heightCm.value);
+      }
     }
-    const ft = parseFloat(heightFt.value);
-    const inches = parseFloat(heightIn.value);
-    const lb = parseFloat(weightLb.value);
-    return imperialToMetric(Number.isFinite(ft) ? ft : 0, Number.isFinite(inches) ? inches : 0, lb);
+    if (!Number.isFinite(kg)) {
+      if (measure.weightSide === "imperial") {
+        const lb = parseFloat(weightLb.value);
+        kg = Number.isFinite(lb) ? lb * KG_PER_LB : NaN;
+      } else {
+        kg = parseFloat(weightKg.value);
+      }
+    }
+    return { cm: cm, kg: kg };
   }
 
   function readBodyFat() {
@@ -273,14 +431,7 @@ import relatedData from "./content/bmr/related.json";
     if (!radioValue("sex")) mark(form.querySelector('input[name="sex"]'), "bmr-sex-error", "Choose female or male.");
 
     const metric = toMetric();
-    if (units === "metric") {
-      if (!Number.isFinite(metric.cm) || metric.cm < 120 || metric.cm > 230) {
-        mark(heightCm, "bmr-height-cm-error", "Enter height between 120 and 230 cm.");
-      }
-      if (!Number.isFinite(metric.kg) || metric.kg < 30 || metric.kg > 300) {
-        mark(weightKg, "bmr-weight-kg-error", "Enter weight between 30 and 300 kg.");
-      }
-    } else {
+    if (measure.heightSide === "imperial") {
       const ft = parseFloat(heightFt.value);
       const inches = parseFloat(heightIn.value);
       if (!Number.isFinite(ft) || ft < 3 || ft > 7 || !Number.isFinite(inches) || inches < 0 || inches >= 12) {
@@ -288,9 +439,15 @@ import relatedData from "./content/bmr/related.json";
       } else if (metric.cm < 120 || metric.cm > 230) {
         mark(heightFt, "bmr-height-imperial-error", "That height is outside 120-230 cm. Check the numbers.");
       }
+    } else if (!Number.isFinite(metric.cm) || metric.cm < 120 || metric.cm > 230) {
+      mark(heightCm, "bmr-height-cm-error", "Enter height between 120 and 230 cm.");
+    }
+    if (measure.weightSide === "imperial") {
       if (!Number.isFinite(metric.kg) || metric.kg < 30 || metric.kg > 300) {
         mark(weightLb, "bmr-weight-lb-error", "Enter weight between about 66 and 660 lb.");
       }
+    } else if (!Number.isFinite(metric.kg) || metric.kg < 30 || metric.kg > 300) {
+      mark(weightKg, "bmr-weight-kg-error", "Enter weight between 30 and 300 kg.");
     }
 
     if (!radioValue("activity")) {
@@ -354,28 +511,53 @@ import relatedData from "./content/bmr/related.json";
       activity: radioValue("activity"),
       goal: radioValue("goal") || "maintain",
       bodyFat: bodyFatInput.value.trim(),
+      heightCm: heightCm.value,
+      weightKg: weightKg.value,
+      heightFt: heightFt.value,
+      heightIn: heightIn.value,
+      weightLb: weightLb.value,
+      sourceCm: measure.cm,
+      sourceKg: measure.kg,
+      heightSide: measure.heightSide,
+      weightSide: measure.weightSide,
     };
-    if (units === "metric") {
-      payload.heightCm = heightCm.value;
-      payload.weightKg = weightKg.value;
-    } else {
-      payload.heightFt = heightFt.value;
-      payload.heightIn = heightIn.value;
-      payload.weightLb = weightLb.value;
-    }
     writeSession(payload);
   }
 
   function fillMeasurements(data) {
     setUnits(data.units === "imperial" ? "imperial" : "metric");
-    if (units === "metric") {
-      heightCm.value = data.heightCm || "";
-      weightKg.value = data.weightKg || "";
+    heightCm.value = data.heightCm || "";
+    weightKg.value = data.weightKg || "";
+    heightFt.value = data.heightFt || "";
+    heightIn.value = data.heightIn || "";
+    weightLb.value = data.weightLb || "";
+    measure.heightSide = data.heightSide === "imperial" || (!data.heightCm && data.heightFt) ? "imperial" : "metric";
+    measure.weightSide = data.weightSide === "imperial" || (!data.weightKg && data.weightLb) ? "imperial" : "metric";
+    if (Number.isFinite(data.sourceCm)) measure.cm = data.sourceCm;
+    else if (measure.heightSide === "imperial") {
+      const ft = parseFloat(heightFt.value);
+      const inches = parseFloat(heightIn.value);
+      const converted = imperialToMetric(Number.isFinite(ft) ? ft : 0, Number.isFinite(inches) ? inches : 0, 0);
+      measure.cm = converted.cm > 0 ? converted.cm : NaN;
     } else {
-      heightFt.value = data.heightFt || "";
-      heightIn.value = data.heightIn || "";
-      weightLb.value = data.weightLb || "";
+      measure.cm = parseFloat(heightCm.value);
     }
+    if (Number.isFinite(data.sourceKg)) measure.kg = data.sourceKg;
+    else if (measure.weightSide === "imperial") {
+      const lb = parseFloat(weightLb.value);
+      measure.kg = Number.isFinite(lb) ? lb * KG_PER_LB : NaN;
+    } else {
+      measure.kg = parseFloat(weightKg.value);
+    }
+    if (!data.heightCm && Number.isFinite(measure.cm)) writeIfIdle(heightCm, format1(measure.cm));
+    if (!data.weightKg && Number.isFinite(measure.kg)) writeIfIdle(weightKg, format1(measure.kg));
+    if (!data.heightFt && Number.isFinite(measure.cm)) {
+      const parts = cmToFeetInches(measure.cm);
+      writeIfIdle(heightFt, String(parts.ft));
+      writeIfIdle(heightIn, format1(parts.inches));
+    }
+    if (!data.weightLb && Number.isFinite(measure.kg)) writeIfIdle(weightLb, format1(measure.kg / KG_PER_LB));
+    fillMissingUnitsFromMeasure();
   }
 
   /* ───── Result states: exactly one of empty, under-18 or result is visible ───── */
@@ -1067,6 +1249,7 @@ import relatedData from "./content/bmr/related.json";
 
   function resetForm() {
     form.reset();
+    resetMeasure();
     setUnits("metric");
     setRadio("goal", "maintain");
     if (advanced) advanced.open = false;
@@ -1204,6 +1387,7 @@ import relatedData from "./content/bmr/related.json";
   }
 
   setUnits("metric");
+  bindUnitSync();
   restore();
   window.addEventListener("pageshow", function (event) {
     if (event.persisted) restore();

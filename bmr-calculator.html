@@ -308,7 +308,9 @@
                     </div>
                   </fieldset>
 
-                  <div id="bmr-metric-fields" class="bmi-fields">
+                  <p class="bmi-unit-sync-note" id="bmr-unit-sync-note">Type metric or imperial. The other units fill in as you type.</p>
+
+                  <div id="bmr-metric-fields" class="bmi-fields" aria-describedby="bmr-unit-sync-note">
                     <div class="bmi-field">
                       <label for="bmr-height-cm">Height (cm)</label>
                       <input
@@ -341,7 +343,7 @@
                     </div>
                   </div>
 
-                  <div id="bmr-imperial-fields" class="bmi-fields" hidden>
+                  <div id="bmr-imperial-fields" class="bmi-fields">
                     <div class="bmi-field">
                       <span id="bmr-height-imperial-label">Height</span>
                       <div class="bmi-imperial-row">
@@ -355,7 +357,6 @@
                             min="3"
                             max="7"
                             step="1"
-                            disabled
                             aria-describedby="bmr-height-imperial-error"
                           />
                         </div>
@@ -369,7 +370,6 @@
                             min="0"
                             max="11.9"
                             step="0.1"
-                            disabled
                             aria-describedby="bmr-height-imperial-error"
                           />
                         </div>
@@ -386,7 +386,6 @@
                         min="66"
                         max="660"
                         step="0.1"
-                        disabled
                         aria-describedby="bmr-weight-lb-error"
                       />
                       <p class="bmi-field-error" id="bmr-weight-lb-error" hidden role="alert"></p>

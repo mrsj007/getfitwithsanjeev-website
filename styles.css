@@ -2061,16 +2061,38 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
   margin-bottom: 0;
 }
 
+.transform-columns {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.transform-column {
+  min-width: 0;
+}
+
+.transform-column h3 {
+  margin: 0 0 0.75rem;
+  color: var(--green);
+  font-size: 1.05rem;
+}
+
 .transform-grid {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.transform-column .transform-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .transform-card {
   margin: 0;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
   background: var(--cream);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -2844,8 +2866,9 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
     grid-template-columns: 1fr 1fr;
   }
 
-  .transform-grid {
-    grid-template-columns: 1fr 1fr;
+  .transform-grid,
+  .transform-column .transform-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .feature-row {
@@ -3120,8 +3143,15 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .transform-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .transform-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .transform-grid,
+  .transform-column .transform-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .photo-card {

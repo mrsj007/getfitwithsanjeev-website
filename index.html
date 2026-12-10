@@ -417,219 +417,242 @@
               to protect privacy, except where a client has given permission to be shown.
             </p>
           </header>
-          <div class="transform-grid">
-            <!-- CARD1_LABELS: Front / Side (same-session views, not a classic before/after pair) -->
-            <figure class="transform-card">
+          <div class="transform-columns">
+            <!--
+              Sort rule (easy to change): within each column, put the biggest result first.
+              Fat loss: largest kg lost at the top. Muscle gain: largest kg gained at the top.
+              More results: largest body-fat drop first. Ties use the shorter time, then the original card order.
+              Items with no number, or an unclear goal type, stay in More results and are not guessed into fat loss or muscle gain.
+            -->
+            <section class="transform-column" aria-labelledby="transform-fat-loss-heading">
+              <h3 id="transform-fat-loss-heading">Fat loss</h3>
+              <!-- Fat loss order: 25 kg, 21 kg, 18 kg, 15 kg, 11 kg, 8 kg in 7 weeks, 8 kg in 10 weeks. -->
+              <div class="transform-grid">
+              <figure class="transform-card">
               <div class="ba-pair">
                 <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/14-before-v2-480.avif 480w, images/transformations/14-before-v2-550.avif 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/14-before-v2-480.webp 480w, images/transformations/14-before-v2-550.webp 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/14-before-v2.jpg" srcset="images/transformations/14-before-v2-480.jpg 480w, images/transformations/14-before-v2.jpg 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Client front view after strength and conditioning training, face visible" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Front</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/14-after-v2-480.avif 480w, images/transformations/14-after-v2-550.avif 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/14-after-v2-480.webp 480w, images/transformations/14-after-v2-550.webp 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/14-after-v2.jpg" srcset="images/transformations/14-after-v2-480.jpg 480w, images/transformations/14-after-v2.jpg 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Client side view after strength and conditioning training, face visible; body fat 26% to 13.9%" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Side</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Lost 11 kg</span> <span class="transform-duration">in 11 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/15-before-v2-480.avif 480w, images/transformations/15-before-v2-550.avif 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/15-before-v2-480.webp 480w, images/transformations/15-before-v2-550.webp 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/15-before-v2.jpg" srcset="images/transformations/15-before-v2-480.jpg 480w, images/transformations/15-before-v2.jpg 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Client before strength and conditioning training, face blurred for privacy" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <picture><source type="image/avif" srcset="images/transformations/11-before-480.avif 480w, images/transformations/11-before-685.avif 685w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/11-before-480.webp 480w, images/transformations/11-before-685.webp 685w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/11-before.jpg" srcset="images/transformations/11-before-480.jpg 480w, images/transformations/11-before.jpg 685w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="685" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
                   <span class="ba-tag">Before</span>
                 </div>
                 <span class="ba-arrow" aria-hidden="true">→</span>
                 <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/15-after-v2-480.avif 480w, images/transformations/15-after-v2-550.avif 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/15-after-v2-480.webp 480w, images/transformations/15-after-v2-550.webp 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/15-after-v2.jpg" srcset="images/transformations/15-after-v2-480.jpg 480w, images/transformations/15-after-v2.jpg 550w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Client after strength and conditioning training, face blurred for privacy" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Gained 5 kg</span> <span class="transform-duration">in 12 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/16-before-480.avif 480w, images/transformations/16-before-579.avif 579w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/16-before-480.webp 480w, images/transformations/16-before-579.webp 579w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/16-before.jpg" srcset="images/transformations/16-before-480.jpg 480w, images/transformations/16-before.jpg 579w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Client photographed from behind before training" width="579" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/16-after-480.avif 480w, images/transformations/16-after-583.avif 583w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/16-after-480.webp 480w, images/transformations/16-after-583.webp 583w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/16-after.jpg" srcset="images/transformations/16-after-480.jpg 480w, images/transformations/16-after.jpg 583w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Client photographed from behind after training" width="583" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Dropped 4% Body Fat</span> <span class="transform-duration">in 4 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/01-before-480.avif 480w, images/transformations/01-before-619.avif 619w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/01-before-480.webp 480w, images/transformations/01-before-619.webp 619w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/01-before.jpg" srcset="images/transformations/01-before-480.jpg 480w, images/transformations/01-before.jpg 619w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="619" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/01-after-480.avif 480w, images/transformations/01-after-619.avif 619w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/01-after-480.webp 480w, images/transformations/01-after-619.webp 619w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/01-after.jpg" srcset="images/transformations/01-after-480.jpg 480w, images/transformations/01-after.jpg 619w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="619" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Lost 15 kg</span> <span class="transform-duration">in 6.5 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/02-before-480.avif 480w, images/transformations/02-before-669.avif 669w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/02-before-480.webp 480w, images/transformations/02-before-669.webp 669w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/02-before.jpg" srcset="images/transformations/02-before-480.jpg 480w, images/transformations/02-before.jpg 669w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="669" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/02-after-480.avif 480w, images/transformations/02-after-669.avif 669w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/02-after-480.webp 480w, images/transformations/02-after-669.webp 669w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/02-after.jpg" srcset="images/transformations/02-after-480.jpg 480w, images/transformations/02-after.jpg 669w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="669" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Gained 5 kg</span> <span class="transform-duration">in 8.5 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/03-before-480.avif 480w, images/transformations/03-before-536.avif 536w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/03-before-480.webp 480w, images/transformations/03-before-536.webp 536w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/03-before.jpg" srcset="images/transformations/03-before-480.jpg 480w, images/transformations/03-before.jpg 536w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="536" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/03-after-480.avif 480w, images/transformations/03-after-536.avif 536w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/03-after-480.webp 480w, images/transformations/03-after-536.webp 536w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/03-after.jpg" srcset="images/transformations/03-after-480.jpg 480w, images/transformations/03-after.jpg 536w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="536" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Lost 8 kg</span> <span class="transform-duration">in 10 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/04-before-440.avif 440w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/04-before-440.webp 440w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/04-before.jpg" srcset="images/transformations/04-before.jpg 440w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="440" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/04-after-440.avif 440w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/04-after-440.webp 440w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/04-after.jpg" srcset="images/transformations/04-after.jpg 440w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="440" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Lost 18 kg</span> <span class="transform-duration">in 13 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/07-before-424.avif 424w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/07-before-424.webp 424w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/07-before.jpg" srcset="images/transformations/07-before.jpg 424w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation" width="424" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/07-after-445.avif 445w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/07-after-445.webp 445w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/07-after.jpg" srcset="images/transformations/07-after.jpg 445w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation" width="445" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Lost 21 kg</span> <span class="transform-duration">in 26 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/06-before-480.avif 480w, images/transformations/06-before-644.avif 644w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/06-before-480.webp 480w, images/transformations/06-before-644.webp 644w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/06-before.jpg" srcset="images/transformations/06-before-480.jpg 480w, images/transformations/06-before.jpg 644w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation" width="644" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/06-after-480.avif 480w, images/transformations/06-after-638.avif 638w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/06-after-480.webp 480w, images/transformations/06-after-638.webp 638w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/06-after.jpg" srcset="images/transformations/06-after-480.jpg 480w, images/transformations/06-after.jpg 638w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation" width="638" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Gained 13 kg</span> <span class="transform-duration">in 26 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/08-before-480.avif 480w, images/transformations/08-before-502.avif 502w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/08-before-480.webp 480w, images/transformations/08-before-502.webp 502w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/08-before.jpg" srcset="images/transformations/08-before-480.jpg 480w, images/transformations/08-before.jpg 502w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="502" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/08-after-480.avif 480w, images/transformations/08-after-502.avif 502w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/08-after-480.webp 480w, images/transformations/08-after-502.webp 502w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/08-after.jpg" srcset="images/transformations/08-after-480.jpg 480w, images/transformations/08-after.jpg 502w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="502" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Gained 10 kg</span> <span class="transform-duration">in 7 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/09-before-480.avif 480w, images/transformations/09-before-662.avif 662w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/09-before-480.webp 480w, images/transformations/09-before-662.webp 662w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/09-before.jpg" srcset="images/transformations/09-before-480.jpg 480w, images/transformations/09-before.jpg 662w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="662" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/09-after-480.avif 480w, images/transformations/09-after-662.avif 662w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/09-after-480.webp 480w, images/transformations/09-after-662.webp 662w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/09-after.jpg" srcset="images/transformations/09-after-480.jpg 480w, images/transformations/09-after.jpg 662w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="662" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Gained 7 kg</span> <span class="transform-duration">in 10 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/10-before-480.avif 480w, images/transformations/10-before-652.avif 652w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/10-before-480.webp 480w, images/transformations/10-before-652.webp 652w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/10-before.jpg" srcset="images/transformations/10-before-480.jpg 480w, images/transformations/10-before.jpg 652w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation" width="652" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/10-after-480.avif 480w, images/transformations/10-after-652.avif 652w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/10-after-480.webp 480w, images/transformations/10-after-652.webp 652w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/10-after.jpg" srcset="images/transformations/10-after-480.jpg 480w, images/transformations/10-after.jpg 652w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation" width="652" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">After</span>
-                </div>
-              </div>
-              <figcaption><span class="transform-result">Gained 8 kg</span> <span class="transform-duration">in 13 Weeks</span></figcaption>
-            </figure>
-            <figure class="transform-card">
-              <div class="ba-pair">
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/11-before-480.avif 480w, images/transformations/11-before-685.avif 685w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/11-before-480.webp 480w, images/transformations/11-before-685.webp 685w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/11-before.jpg" srcset="images/transformations/11-before-480.jpg 480w, images/transformations/11-before.jpg 685w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="685" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
-                  <span class="ba-tag">Before</span>
-                </div>
-                <span class="ba-arrow" aria-hidden="true">→</span>
-                <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/11-after-480.avif 480w, images/transformations/11-after-685.avif 685w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/11-after-480.webp 480w, images/transformations/11-after-685.webp 685w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/11-after.jpg" srcset="images/transformations/11-after-480.jpg 480w, images/transformations/11-after.jpg 685w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="685" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <picture><source type="image/avif" srcset="images/transformations/11-after-480.avif 480w, images/transformations/11-after-685.avif 685w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/11-after-480.webp 480w, images/transformations/11-after-685.webp 685w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/11-after.jpg" srcset="images/transformations/11-after-480.jpg 480w, images/transformations/11-after.jpg 685w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="685" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
                   <span class="ba-tag">After</span>
                 </div>
               </div>
               <figcaption><span class="transform-result">Lost 25 kg</span> <span class="transform-duration">in 14 Weeks</span></figcaption>
             </figure>
-            <figure class="transform-card">
+              <figure class="transform-card">
               <div class="ba-pair">
                 <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/12-before-480.avif 480w, images/transformations/12-before-611.avif 611w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/12-before-480.webp 480w, images/transformations/12-before-611.webp 611w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/12-before.jpg" srcset="images/transformations/12-before-480.jpg 480w, images/transformations/12-before.jpg 611w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="611" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <picture><source type="image/avif" srcset="images/transformations/07-before-424.avif 424w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/07-before-424.webp 424w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/07-before.jpg" srcset="images/transformations/07-before.jpg 424w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation" width="424" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
                   <span class="ba-tag">Before</span>
                 </div>
                 <span class="ba-arrow" aria-hidden="true">→</span>
                 <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/12-after-480.avif 480w, images/transformations/12-after-611.avif 611w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/12-after-480.webp 480w, images/transformations/12-after-611.webp 611w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/12-after.jpg" srcset="images/transformations/12-after-480.jpg 480w, images/transformations/12-after.jpg 611w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="611" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <picture><source type="image/avif" srcset="images/transformations/07-after-445.avif 445w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/07-after-445.webp 445w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/07-after.jpg" srcset="images/transformations/07-after.jpg 445w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation" width="445" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Lost 21 kg</span> <span class="transform-duration">in 26 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/04-before-440.avif 440w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/04-before-440.webp 440w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/04-before.jpg" srcset="images/transformations/04-before.jpg 440w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="440" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/04-after-440.avif 440w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/04-after-440.webp 440w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/04-after.jpg" srcset="images/transformations/04-after.jpg 440w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="440" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Lost 18 kg</span> <span class="transform-duration">in 13 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/01-before-480.avif 480w, images/transformations/01-before-619.avif 619w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/01-before-480.webp 480w, images/transformations/01-before-619.webp 619w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/01-before.jpg" srcset="images/transformations/01-before-480.jpg 480w, images/transformations/01-before.jpg 619w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="619" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/01-after-480.avif 480w, images/transformations/01-after-619.avif 619w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/01-after-480.webp 480w, images/transformations/01-after-619.webp 619w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/01-after.jpg" srcset="images/transformations/01-after-480.jpg 480w, images/transformations/01-after.jpg 619w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="619" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Lost 15 kg</span> <span class="transform-duration">in 6.5 Weeks</span></figcaption>
+            </figure>
+              <!-- CARD1_LABELS: Front / Side (same-session views, not a classic before/after pair) -->
+            <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/14-before-v2-480.avif 480w, images/transformations/14-before-v2-550.avif 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/14-before-v2-480.webp 480w, images/transformations/14-before-v2-550.webp 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/14-before-v2.jpg" srcset="images/transformations/14-before-v2-480.jpg 480w, images/transformations/14-before-v2.jpg 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Client front view after strength and conditioning training, face visible" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Front</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/14-after-v2-480.avif 480w, images/transformations/14-after-v2-550.avif 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/14-after-v2-480.webp 480w, images/transformations/14-after-v2-550.webp 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/14-after-v2.jpg" srcset="images/transformations/14-after-v2-480.jpg 480w, images/transformations/14-after-v2.jpg 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Client side view after strength and conditioning training, face visible; body fat 26% to 13.9%" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Side</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Lost 11 kg</span> <span class="transform-duration">in 11 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/12-before-480.avif 480w, images/transformations/12-before-611.avif 611w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/12-before-480.webp 480w, images/transformations/12-before-611.webp 611w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/12-before.jpg" srcset="images/transformations/12-before-480.jpg 480w, images/transformations/12-before.jpg 611w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="611" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/12-after-480.avif 480w, images/transformations/12-after-611.avif 611w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/12-after-480.webp 480w, images/transformations/12-after-611.webp 611w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/12-after.jpg" srcset="images/transformations/12-after-480.jpg 480w, images/transformations/12-after.jpg 611w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="611" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
                   <span class="ba-tag">After</span>
                 </div>
               </div>
               <figcaption><span class="transform-result">Lost 8 kg</span> <span class="transform-duration">in 7 Weeks</span></figcaption>
             </figure>
-            <figure class="transform-card">
+              <figure class="transform-card">
               <div class="ba-pair">
                 <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/13-before-480.avif 480w, images/transformations/13-before-610.avif 610w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/13-before-480.webp 480w, images/transformations/13-before-610.webp 610w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/13-before.jpg" srcset="images/transformations/13-before-480.jpg 480w, images/transformations/13-before.jpg 610w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="610" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <picture><source type="image/avif" srcset="images/transformations/03-before-480.avif 480w, images/transformations/03-before-536.avif 536w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/03-before-480.webp 480w, images/transformations/03-before-536.webp 536w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/03-before.jpg" srcset="images/transformations/03-before-480.jpg 480w, images/transformations/03-before.jpg 536w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="536" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
                   <span class="ba-tag">Before</span>
                 </div>
                 <span class="ba-arrow" aria-hidden="true">→</span>
                 <div class="ba-shot">
-                  <picture><source type="image/avif" srcset="images/transformations/13-after-480.avif 480w, images/transformations/13-after-610.avif 610w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><source type="image/webp" srcset="images/transformations/13-after-480.webp 480w, images/transformations/13-after-610.webp 610w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw"><img src="images/transformations/13-after.jpg" srcset="images/transformations/13-after-480.jpg 480w, images/transformations/13-after.jpg 610w" sizes="(min-width: 1024px) 14rem, (min-width: 768px) 20vw, 44vw" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="610" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <picture><source type="image/avif" srcset="images/transformations/03-after-480.avif 480w, images/transformations/03-after-536.avif 536w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/03-after-480.webp 480w, images/transformations/03-after-536.webp 536w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/03-after.jpg" srcset="images/transformations/03-after-480.jpg 480w, images/transformations/03-after.jpg 536w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="536" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Lost 8 kg</span> <span class="transform-duration">in 10 Weeks</span></figcaption>
+            </figure>
+              </div>
+            </section>
+            <section class="transform-column" aria-labelledby="transform-muscle-gain-heading">
+              <h3 id="transform-muscle-gain-heading">Muscle gain</h3>
+              <!-- Muscle gain order: 13 kg, 10 kg, 8 kg, 7 kg, 5 kg in 8.5 weeks, 5 kg in 12 weeks. -->
+              <div class="transform-grid">
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/06-before-480.avif 480w, images/transformations/06-before-644.avif 644w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/06-before-480.webp 480w, images/transformations/06-before-644.webp 644w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/06-before.jpg" srcset="images/transformations/06-before-480.jpg 480w, images/transformations/06-before.jpg 644w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation" width="644" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/06-after-480.avif 480w, images/transformations/06-after-638.avif 638w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/06-after-480.webp 480w, images/transformations/06-after-638.webp 638w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/06-after.jpg" srcset="images/transformations/06-after-480.jpg 480w, images/transformations/06-after.jpg 638w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation" width="638" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Gained 13 kg</span> <span class="transform-duration">in 26 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/08-before-480.avif 480w, images/transformations/08-before-502.avif 502w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/08-before-480.webp 480w, images/transformations/08-before-502.webp 502w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/08-before.jpg" srcset="images/transformations/08-before-480.jpg 480w, images/transformations/08-before.jpg 502w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="502" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/08-after-480.avif 480w, images/transformations/08-after-502.avif 502w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/08-after-480.webp 480w, images/transformations/08-after-502.webp 502w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/08-after.jpg" srcset="images/transformations/08-after-480.jpg 480w, images/transformations/08-after.jpg 502w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="502" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Gained 10 kg</span> <span class="transform-duration">in 7 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/10-before-480.avif 480w, images/transformations/10-before-652.avif 652w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/10-before-480.webp 480w, images/transformations/10-before-652.webp 652w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/10-before.jpg" srcset="images/transformations/10-before-480.jpg 480w, images/transformations/10-before.jpg 652w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation" width="652" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/10-after-480.avif 480w, images/transformations/10-after-652.avif 652w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/10-after-480.webp 480w, images/transformations/10-after-652.webp 652w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/10-after.jpg" srcset="images/transformations/10-after-480.jpg 480w, images/transformations/10-after.jpg 652w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation" width="652" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Gained 8 kg</span> <span class="transform-duration">in 13 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/09-before-480.avif 480w, images/transformations/09-before-662.avif 662w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/09-before-480.webp 480w, images/transformations/09-before-662.webp 662w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/09-before.jpg" srcset="images/transformations/09-before-480.jpg 480w, images/transformations/09-before.jpg 662w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="662" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/09-after-480.avif 480w, images/transformations/09-after-662.avif 662w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/09-after-480.webp 480w, images/transformations/09-after-662.webp 662w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/09-after.jpg" srcset="images/transformations/09-after-480.jpg 480w, images/transformations/09-after.jpg 662w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="662" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Gained 7 kg</span> <span class="transform-duration">in 10 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/02-before-480.avif 480w, images/transformations/02-before-669.avif 669w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/02-before-480.webp 480w, images/transformations/02-before-669.webp 669w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/02-before.jpg" srcset="images/transformations/02-before-480.jpg 480w, images/transformations/02-before.jpg 669w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="669" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/02-after-480.avif 480w, images/transformations/02-after-669.avif 669w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/02-after-480.webp 480w, images/transformations/02-after-669.webp 669w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/02-after.jpg" srcset="images/transformations/02-after-480.jpg 480w, images/transformations/02-after.jpg 669w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="669" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Gained 5 kg</span> <span class="transform-duration">in 8.5 Weeks</span></figcaption>
+            </figure>
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/15-before-v2-480.avif 480w, images/transformations/15-before-v2-550.avif 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/15-before-v2-480.webp 480w, images/transformations/15-before-v2-550.webp 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/15-before-v2.jpg" srcset="images/transformations/15-before-v2-480.jpg 480w, images/transformations/15-before-v2.jpg 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Client before strength and conditioning training, face blurred for privacy" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/15-after-v2-480.avif 480w, images/transformations/15-after-v2-550.avif 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/15-after-v2-480.webp 480w, images/transformations/15-after-v2-550.webp 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/15-after-v2.jpg" srcset="images/transformations/15-after-v2-480.jpg 480w, images/transformations/15-after-v2.jpg 550w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Client after strength and conditioning training, face blurred for privacy" width="550" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Gained 5 kg</span> <span class="transform-duration">in 12 Weeks</span></figcaption>
+            </figure>
+              </div>
+            </section>
+            <section class="transform-column" aria-labelledby="transform-more-results-heading">
+              <h3 id="transform-more-results-heading">More results</h3>
+              <!-- More results order: 10% body fat, then 4% body fat. Goal type is not named on these cards. -->
+              <div class="transform-grid">
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/13-before-480.avif 480w, images/transformations/13-before-610.avif 610w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/13-before-480.webp 480w, images/transformations/13-before-610.webp 610w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/13-before.jpg" srcset="images/transformations/13-before-480.jpg 480w, images/transformations/13-before.jpg 610w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Before photo from a client fitness transformation, face softly blurred for privacy" width="610" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/13-after-480.avif 480w, images/transformations/13-after-610.avif 610w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/13-after-480.webp 480w, images/transformations/13-after-610.webp 610w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/13-after.jpg" srcset="images/transformations/13-after-480.jpg 480w, images/transformations/13-after.jpg 610w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="After photo from a client fitness transformation, face softly blurred for privacy" width="610" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
                   <span class="ba-tag">After</span>
                 </div>
               </div>
               <figcaption><span class="transform-result">Dropped 10% Body Fat</span> <span class="transform-duration">in 13 Weeks</span></figcaption>
             </figure>
-
+              <figure class="transform-card">
+              <div class="ba-pair">
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/16-before-480.avif 480w, images/transformations/16-before-579.avif 579w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/16-before-480.webp 480w, images/transformations/16-before-579.webp 579w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/16-before.jpg" srcset="images/transformations/16-before-480.jpg 480w, images/transformations/16-before.jpg 579w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Client photographed from behind before training" width="579" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">Before</span>
+                </div>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <div class="ba-shot">
+                  <picture><source type="image/avif" srcset="images/transformations/16-after-480.avif 480w, images/transformations/16-after-583.avif 583w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><source type="image/webp" srcset="images/transformations/16-after-480.webp 480w, images/transformations/16-after-583.webp 583w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)"><img src="images/transformations/16-after.jpg" srcset="images/transformations/16-after-480.jpg 480w, images/transformations/16-after.jpg 583w" sizes="(min-width: 1024px) 12rem, calc((100vw - 3rem) / 2)" alt="Client photographed from behind after training" width="583" height="1100" loading="lazy" fetchpriority="low" decoding="async"></picture>
+                  <span class="ba-tag">After</span>
+                </div>
+              </div>
+              <figcaption><span class="transform-result">Dropped 4% Body Fat</span> <span class="transform-duration">in 4 Weeks</span></figcaption>
+            </figure>
+              </div>
+            </section>
           </div>
           <p class="transform-disclaimer">Results vary. These are individual experiences shared with permission.</p>
           <div class="package-grid" style="margin-top: 1.5rem">
