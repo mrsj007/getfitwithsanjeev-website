@@ -86,6 +86,30 @@ Some contact/background photos were previously hotlinked from Unsplash and are n
 - Photographer: Hipcravo (listed for this photo id in a public credit table as "Gym equipment")
 - Licence: Unsplash Licence (https://unsplash.com/license)
 
+## covid-variant-pj21-sars-cov-2-illustration.jpg
+
+- File: `images/blog/covid-variant-pj21-sars-cov-2-illustration.jpg`
+- Source: CDC Public Health Image Library (PHIL ID 23312)
+- Page: https://wwwn.cdc.gov/phil/Details.aspx?pid=23312
+- Photographer: Alissa Eckert, MSMI; Dan Higgins, MAMS (CDC)
+- Licence: Public domain; CDC asks redistributors to credit CDC and the illustrators and to name the CDC website as the free source (https://www.cdc.gov/other/agencymaterials.html)
+
+## donating-blood-plasma-water-and-bananas.jpg
+
+- File: `images/blog/donating-blood-plasma-water-and-bananas.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/glasses-of-water-and-bananas-on-white-table-5876152/
+- Photographer: cottonbro studio
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+
+## sleeping-better-morning-light-bedroom.jpg
+
+- File: `images/blog/sleeping-better-morning-light-bedroom.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/cozy-minimalist-bedroom-with-soft-morning-light-31145679/
+- Photographer: Letícia Alvares
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+
 ## og/bmr-calculator.jpg and og/tools.jpg
 
 - Files: `images/og/bmr-calculator.jpg`, `images/og/tools.jpg` (1200 x 630 social share cards)

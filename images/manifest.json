@@ -57,6 +57,64 @@
       }
     ]
   },
+  "/images/blog/covid-variant-pj21-sars-cov-2-illustration.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "webp": [
+      {
+        "w": 480,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-480.webp"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-768.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-1600.webp"
+      }
+    ],
+    "avif": [
+      {
+        "w": 480,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-480.avif"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-768.avif"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-1200.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-1600.avif"
+      }
+    ],
+    "fallback": [
+      {
+        "w": 480,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-480.jpg"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-768.jpg"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/covid-variant-pj21-sars-cov-2-illustration.jpg"
+      }
+    ]
+  },
   "/images/blog/creatine-basics-for-beginners.jpg": {
     "width": 1600,
     "height": 1063,
@@ -112,6 +170,64 @@
       {
         "w": 1600,
         "src": "/images/blog/creatine-basics-for-beginners.jpg"
+      }
+    ]
+  },
+  "/images/blog/donating-blood-plasma-water-and-bananas.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "webp": [
+      {
+        "w": 480,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-480.webp"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-768.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-1600.webp"
+      }
+    ],
+    "avif": [
+      {
+        "w": 480,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-480.avif"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-768.avif"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-1200.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-1600.avif"
+      }
+    ],
+    "fallback": [
+      {
+        "w": 480,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-480.jpg"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-768.jpg"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/donating-blood-plasma-water-and-bananas.jpg"
       }
     ]
   },
@@ -722,6 +838,64 @@
       {
         "w": 1200,
         "src": "/images/blog/sample-layout.png"
+      }
+    ]
+  },
+  "/images/blog/sleeping-better-morning-light-bedroom.jpg": {
+    "width": 1600,
+    "height": 1067,
+    "webp": [
+      {
+        "w": 480,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-480.webp"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-768.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-1600.webp"
+      }
+    ],
+    "avif": [
+      {
+        "w": 480,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-480.avif"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-768.avif"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-1200.avif"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-1600.avif"
+      }
+    ],
+    "fallback": [
+      {
+        "w": 480,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-480.jpg"
+      },
+      {
+        "w": 768,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-768.jpg"
+      },
+      {
+        "w": 1200,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom-1200.jpg"
+      },
+      {
+        "w": 1600,
+        "src": "/images/blog/sleeping-better-morning-light-bedroom.jpg"
       }
     ]
   },

@@ -154,3 +154,30 @@ These photos are free to use, including for commercial use. Attribution is not r
 - Photographer: Gustavo Fring
 - Licence: Pexels Licence (https://www.pexels.com/license/)
 
+## covid-variant-pj21-sars-cov-2-illustration.jpg
+
+- File: `images/blog/covid-variant-pj21-sars-cov-2-illustration.jpg`
+- Source: CDC Public Health Image Library (PHIL ID 23312)
+- Page: https://wwwn.cdc.gov/phil/Details.aspx?pid=23312
+- Photographer: Alissa Eckert, MSMI; Dan Higgins, MAMS (CDC)
+- Licence: Public domain; CDC asks redistributors to credit CDC and the illustrators and to name the CDC website as the free source (https://www.cdc.gov/other/agencymaterials.html)
+- Edits: Placed the full illustration on a white 3:2 canvas and resized to 1600 x 1067 to match existing post images; EXIF stripped. No text or labels in the frame.
+
+## donating-blood-plasma-water-and-bananas.jpg
+
+- File: `images/blog/donating-blood-plasma-water-and-bananas.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/glasses-of-water-and-bananas-on-white-table-5876152/
+- Photographer: cottonbro studio
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+- Edits: Cropped to 1600 x 1067 to match existing post images; EXIF stripped. Checked at full size and 200 percent: no logos, brand names, labels or text in the frame.
+
+## sleeping-better-morning-light-bedroom.jpg
+
+- File: `images/blog/sleeping-better-morning-light-bedroom.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/cozy-minimalist-bedroom-with-soft-morning-light-31145679/
+- Photographer: Letícia Alvares
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+- Edits: Cropped to 1600 x 1067 to match existing post images; EXIF stripped. Checked at full size and 200 percent: no logos, brand names, labels or text in the frame.
+
