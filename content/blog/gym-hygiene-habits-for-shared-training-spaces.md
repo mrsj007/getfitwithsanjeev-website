@@ -6,9 +6,11 @@ date: 2026-12-09
 updated: 2026-12-09
 categories: ["Workout > Stress Management / Healthy Lifestyle"]
 tags: ["gym hygiene", "mpox", "healthy habits", "shared spaces", "staying well"]
-image: "/images/blog/gym-hygiene-habits-for-shared-training-spaces.jpg"
-imageAlt: "A water bottle, small white cloth and jump rope handles laid out on a dark gym mat."
+image: "/images/blog/gym-hygiene-disinfecting-shared-equipment.jpg"
+imageAlt: "Gloved hands spraying disinfectant and wiping a light surface with a paper towel."
 status: published
+reviewedBy: "Sanjeev Kumar"
+reviewedOn: 2026-12-10
 keyTakeaways:
   - "A few small habits make shared training spaces more comfortable for everyone, in any season."
   - "Use your own towel and water bottle, and wipe equipment before and after you use it."

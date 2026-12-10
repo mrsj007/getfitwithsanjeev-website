@@ -6,9 +6,11 @@ date: 2026-12-09
 updated: 2026-12-09
 categories: ["Workout > Stress Management / Healthy Lifestyle", "Workout > Beginner / Getting Started"]
 tags: ["return to training", "isolation", "recovery", "mpox", "gentle exercise"]
-image: "/images/blog/staying-active-while-unwell-and-returning-to-training.jpg"
-imageAlt: "An older man in a green T-shirt doing a gentle side stretch on a mat in a bright living room."
+image: "/images/blog/staying-active-while-unwell-home-isolation.jpg"
+imageAlt: "A person wearing a medical mask at home, checking a digital thermometer while sitting on a sofa."
 status: published
+reviewedBy: "Sanjeev Kumar"
+reviewedOn: 2026-12-10
 keyTakeaways:
   - "If public health or your doctor asks you to isolate, follow their advice first. Training can wait."
   - "Rest while you have a fever or painful symptoms. Gentle movement at home is only for when you feel well enough and your provider agrees."

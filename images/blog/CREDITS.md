@@ -130,27 +130,27 @@ These photos are free to use, including for commercial use. Attribution is not r
 - Photographer: Patricia Barrios Jaime
 - Licence: Pexels Licence (https://www.pexels.com/license/)
 
-## mpox-toronto-outbreak-what-active-people-should-know.jpg
+## mpox-toronto-outbreak-virus-micrograph.jpg
 
-- File: `images/blog/mpox-toronto-outbreak-what-active-people-should-know.jpg`
+- File: `images/blog/mpox-toronto-outbreak-virus-micrograph.jpg`
+- Source: CDC Public Health Image Library (PHIL ID 26498)
+- Page: https://wwwn.cdc.gov/phil/Details.aspx?pid=26498
+- Photographer: National Institute of Allergy and Infectious Diseases (NIAID)
+- Licence: Public domain; CDC asks redistributors to credit CDC and NIAID and to name the CDC website as the free source (https://www.cdc.gov/other/agencymaterials.html)
+
+## gym-hygiene-disinfecting-shared-equipment.jpg
+
+- File: `images/blog/gym-hygiene-disinfecting-shared-equipment.jpg`
 - Source: Pexels
-- Page: https://www.pexels.com/photo/happy-woman-in-black-active-wear-running-on-park-8770417/
+- Page: https://www.pexels.com/photo/person-wearing-gloves-holding-a-bottle-4021255/
+- Photographer: Anton Uniqueton
+- Licence: Pexels Licence (https://www.pexels.com/license/)
+
+## staying-active-while-unwell-home-isolation.jpg
+
+- File: `images/blog/staying-active-while-unwell-home-isolation.jpg`
+- Source: Pexels
+- Page: https://www.pexels.com/photo/a-person-holding-a-thermometer-6285335/
 - Photographer: Gustavo Fring
-- Licence: Pexels Licence (https://www.pexels.com/license/)
-
-## gym-hygiene-habits-for-shared-training-spaces.jpg
-
-- File: `images/blog/gym-hygiene-habits-for-shared-training-spaces.jpg`
-- Source: Pexels
-- Page: https://www.pexels.com/photo/workout-equipment-on-black-yoga-mat-8032758/
-- Photographer: MART PRODUCTION
-- Licence: Pexels Licence (https://www.pexels.com/license/)
-
-## staying-active-while-unwell-and-returning-to-training.jpg
-
-- File: `images/blog/staying-active-while-unwell-and-returning-to-training.jpg`
-- Source: Pexels
-- Page: https://www.pexels.com/photo/an-elderly-man-doing-exercise-7530370/
-- Photographer: Mikhail Nilov
 - Licence: Pexels Licence (https://www.pexels.com/license/)
 
