@@ -9,6 +9,8 @@ tags: ["sleep", "sleep habits", "recovery", "healthy lifestyle", "winter"]
 image: "/images/blog/sleeping-better-morning-light-bedroom.jpg"
 imageAlt: "A calm bedroom with white pillows and rumpled sheets in soft morning light."
 status: published
+reviewedBy: "Sanjeev Kumar"
+reviewedOn: 2026-12-10
 keyTakeaways:
   - "Canadian guidelines recommend 7 to 9 hours of good-quality sleep for adults aged 18 to 64, and 7 to 8 hours for those 65 and over, with consistent bed and wake times."
   - "Nearly one in five Canadian adults under 65 sleeps less than seven hours on average, so you are far from alone."

@@ -9,6 +9,8 @@ tags: ["Covid", "PJ.2.1", "Ontario", "winter health", "respiratory viruses", "he
 image: "/images/blog/covid-variant-pj21-sars-cov-2-illustration.jpg"
 imageAlt: "An illustration of the SARS-CoV-2 coronavirus, shown as a grey particle with red spike proteins."
 status: published
+reviewedBy: "Sanjeev Kumar"
+reviewedOn: 2026-12-10
 keyTakeaways:
   - "PJ.2.1, nicknamed Perijove, is a new Omicron sublineage first spotted in Ontario in May 2026. The World Health Organization lists it as a variant under monitoring, its lowest alert level."
   - "The Public Health Agency of Canada still rates the overall risk as low, and so far there is no sign that PJ.2.1 causes more severe illness."

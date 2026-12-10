@@ -9,6 +9,8 @@ tags: ["blood donation", "plasma", "Canadian Blood Services", "hydration", "iron
 image: "/images/blog/donating-blood-plasma-water-and-bananas.jpg"
 imageAlt: "Glasses of water and bananas arranged on a white table."
 status: published
+reviewedBy: "Sanjeev Kumar"
+reviewedOn: 2026-12-10
 keyTakeaways:
   - "Canadian Blood Services asks donors to avoid strenuous activity for six to eight hours after donating and heavy lifting for 24 hours."
   - "Drink plenty of fluids and have a salty snack before and after, eat iron-rich foods, and skip alcohol on donation day."
