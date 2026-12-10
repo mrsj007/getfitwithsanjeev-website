@@ -61,7 +61,7 @@ A reasonable plan, based on CBS guidance, for someone who trains regularly:
 
 - **Day of donation:** easy walking only, and plenty of fluids. No hard training and no heavy lifting.
 - **The next day:** light to moderate training if you feel normal. Keep lifting lighter, especially with the donation arm.
-- **The following days:** return to your usual routine as energy allows. The US National Institutes of Health says athletes may notice a slight drop in exercise tolerance for about a week after whole blood donation, so go by how you feel.
+- **The following days:** return to your usual routine as energy allows. The US National Institutes of Health says athletes should wait about 12 hours before strenuous exercise, and competitive athletes may notice a marginal drop in exercise tolerance for about a week after whole blood donation, so go by how you feel.
 
 If you feel dizzy, unusually tired or short of breath during exercise, stop and talk to your doctor.
 
@@ -83,4 +83,4 @@ Sanjeev Kumar is a personal trainer in South Surrey, not a medical professional.
 - [Canadian Blood Services: update on plasma donation safety](https://blood.ca/en/about-us/media/newsroom/update-plasma-donation-safety)
 - [Canadian Blood Services: donor wellness and safety](https://blood.ca/en/blood/donating-blood/donor-health-and-safety)
 - [Canadian Blood Services: a guide for first-time blood donors](https://blood.ca/en/stories/everything-you-need-know-about-donating-blood-guide-first-timers)
-- [US National Institutes of Health Clinical Center: after donating blood, athletes and blood donation](https://clinicalcenter.nih.gov/sites/nihinternet/files/internet-files/blooddonor/pdfs/after_donating_blood.pdf)
+- [US National Institutes of Health Clinical Center: after your donation, including athletes and blood donation](https://www.cc.nih.gov/node/2601)
