@@ -2042,10 +2042,13 @@
       let paceStart = 0;
       let paceDur = 400;
       let snapAnim = null;
+      let momentum = null;
       let axis = null;
       let startX = 0;
       let startY = 0;
-      let startOffset = 0;
+      let lastPointerX = 0;
+      let lastPointerT = 0;
+      let dragVelocity = 0;
       let moved = false;
 
       function gapSize() {
@@ -2057,29 +2060,33 @@
         return (card ? card.offsetWidth : 0) + gapSize();
       }
 
-      function maxOffset() {
-        return Math.max(0, track.scrollWidth - viewport.clientWidth);
-      }
-
-      function atStart() {
-        const first = track.firstElementChild;
-        return offset <= 0.5 && first && first.dataset.order === "0";
-      }
-
-      function atEnd() {
-        const last = track.lastElementChild;
-        const lastOrder = String(cards.length - 1);
-        return offset >= maxOffset() - 0.5 && last && last.dataset.order === lastOrder;
-      }
-
       function updateButtons() {
         if (reducedMotion()) {
           prevBtn.disabled = viewport.scrollLeft <= 1;
           nextBtn.disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1;
           return;
         }
-        prevBtn.disabled = atStart();
-        nextBtn.disabled = atEnd();
+        prevBtn.disabled = false;
+        nextBtn.disabled = false;
+      }
+
+      function wrapOffset() {
+        let guard = 0;
+        let step = cardStep();
+        while (step > 0 && offset >= step && track.firstElementChild && guard < 60) {
+          track.appendChild(track.firstElementChild);
+          offset -= step;
+          step = cardStep();
+          guard += 1;
+        }
+        guard = 0;
+        while (offset < 0 && track.lastElementChild && guard < 60) {
+          track.insertBefore(track.lastElementChild, track.firstElementChild);
+          step = cardStep();
+          if (step <= 0) break;
+          offset += step;
+          guard += 1;
+        }
       }
 
       function apply() {
@@ -2105,6 +2112,7 @@
           !focused &&
           !dragging &&
           !snapAnim &&
+          !momentum &&
           performance.now() >= resumeAt
         );
       }
@@ -2126,7 +2134,7 @@
       }
 
       function pauseForInteraction(delay) {
-        resumeAt = performance.now() + (delay == null ? 4000 : delay);
+        resumeAt = performance.now() + (delay == null ? 2500 : delay);
         setMoving(false);
         startFrames();
       }
@@ -2136,52 +2144,44 @@
         startFrames();
       }
 
-      function snapTarget(value) {
-        const step = cardStep();
-        const max = maxOffset();
-        if (step <= 0) return 0;
-        let snapped = Math.round(value / step) * step;
-        if (Math.abs(max - value) < Math.abs(snapped - value) || snapped > max) snapped = max;
-        if (snapped < step / 2) snapped = 0;
-        return Math.max(0, Math.min(max, snapped));
-      }
-
-      function animateTo(target) {
-        if (reducedMotion()) {
-          offset = target;
-          apply();
-          return;
-        }
-        snapAnim = { from: offset, to: target, start: performance.now(), dur: 280 };
-        startFrames();
-      }
-
       function stepBy(direction) {
-        pauseForInteraction(4000);
+        pauseForInteraction(2500);
         if (reducedMotion()) {
           viewport.scrollBy({ left: direction * cardStep(), behavior: "auto" });
           updateButtons();
           return;
         }
+        momentum = null;
         const step = cardStep();
-        let target = offset + direction * step;
-        if (direction > 0) target = Math.min(maxOffset(), target);
-        if (direction < 0) target = Math.max(0, target);
-        animateTo(snapTarget(target));
+        snapAnim = { remaining: direction * step, done: 0, start: performance.now(), dur: 360 };
+        startFrames();
       }
 
       function tick(dt) {
         if (snapAnim) {
           const t = Math.min(1, (performance.now() - snapAnim.start) / snapAnim.dur);
           const eased = 1 - Math.pow(1 - t, 3);
-          offset = snapAnim.from + (snapAnim.to - snapAnim.from) * eased;
-          if (t >= 1) {
-            offset = snapAnim.to;
-            snapAnim = null;
-          }
+          const nextDone = snapAnim.remaining * eased;
+          offset += nextDone - snapAnim.done;
+          snapAnim.done = nextDone;
+          if (t >= 1) snapAnim = null;
+          wrapOffset();
           apply();
-          setMoving(!!snapAnim || canDrift());
-          return !!snapAnim || canDrift() || (!reducedMotion() && visible && !document.hidden && performance.now() < resumeAt);
+          setMoving(true);
+          return true;
+        }
+        if (momentum) {
+          const now = performance.now();
+          const elapsed = Math.min(48, now - momentum.last);
+          momentum.last = now;
+          offset += momentum.velocity * elapsed;
+          momentum.velocity *= Math.exp(-elapsed / 180);
+          momentum.age += elapsed;
+          wrapOffset();
+          apply();
+          setMoving(true);
+          if (momentum.age > 700 || Math.abs(momentum.velocity) < 0.02) momentum = null;
+          return true;
         }
         if (userPaused) {
           pace = 0;
@@ -2201,13 +2201,7 @@
           return false;
         }
         offset += (speed * pace * dt) / 1000;
-        const step = cardStep();
-        if (step > 0) {
-          while (offset >= step && track.firstElementChild) {
-            track.appendChild(track.firstElementChild);
-            offset -= step;
-          }
-        }
+        wrapOffset();
         apply();
         setMoving(pace > 0);
         return drifting || easing || pace > 0 || (!reducedMotion() && visible && !document.hidden && performance.now() < resumeAt);
@@ -2250,7 +2244,8 @@
         if (!focused && !dragging && performance.now() >= resumeAt) resumeSoon();
       });
       section.addEventListener("focusin", function (event) {
-        focused = event.target !== pauseBtn;
+        const target = event.target;
+        focused = (target === viewport || viewport.contains(target)) && target.matches(":focus-visible");
         if (focused) startFrames();
       });
       section.addEventListener("focusout", function (event) {
@@ -2262,13 +2257,16 @@
       viewport.addEventListener("wheel", function (event) {
         if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
         event.preventDefault();
-        pauseForInteraction(4000);
+        pauseForInteraction(2500);
         if (reducedMotion()) {
           viewport.scrollLeft += event.deltaX;
           updateButtons();
           return;
         }
-        offset = Math.max(0, Math.min(maxOffset(), offset + event.deltaX));
+        momentum = null;
+        snapAnim = null;
+        offset += event.deltaX;
+        wrapOffset();
         apply();
       }, { passive: false });
 
@@ -2284,7 +2282,10 @@
         axis = null;
         startX = event.clientX;
         startY = event.clientY;
-        startOffset = offset;
+        lastPointerX = event.clientX;
+        lastPointerT = performance.now();
+        dragVelocity = 0;
+        momentum = null;
         viewport.dataset.pointerId = String(event.pointerId);
       }, { passive: true });
       viewport.addEventListener("pointermove", function (event) {
@@ -2297,7 +2298,8 @@
           if (axis === "x") {
             dragging = true;
             viewport.classList.add("is-dragging");
-            pauseForInteraction(4000);
+            pauseForInteraction(2500);
+            snapAnim = null;
             const pointerId = Number(viewport.dataset.pointerId);
             if (Number.isFinite(pointerId)) viewport.setPointerCapture(pointerId);
           } else {
@@ -2306,15 +2308,26 @@
         }
         if (axis !== "x") return;
         moved = true;
-        offset = Math.max(0, Math.min(maxOffset(), startOffset - dx));
+        const now = performance.now();
+        const shift = lastPointerX - event.clientX;
+        const elapsed = now - lastPointerT;
+        if (elapsed > 0) dragVelocity = shift / elapsed;
+        lastPointerX = event.clientX;
+        lastPointerT = now;
+        offset += shift;
+        wrapOffset();
         apply();
+        pauseForInteraction(2500);
       }, { passive: true });
       function endPointer() {
         if (!pointerActive) return;
         pointerActive = false;
         viewport.classList.remove("is-dragging");
-        if (dragging && moved) animateTo(snapTarget(offset));
-        if (dragging) pauseForInteraction(4000);
+        if (dragging && moved && Math.abs(dragVelocity) > 0.05) {
+          momentum = { velocity: dragVelocity, last: performance.now(), age: 0 };
+          startFrames();
+        }
+        if (dragging) pauseForInteraction(2500);
         dragging = false;
         axis = null;
       }
@@ -2335,7 +2348,7 @@
       }
 
       window.addEventListener("resize", function () {
-        offset = Math.max(0, Math.min(maxOffset(), offset));
+        if (!reducedMotion()) wrapOffset();
         apply();
       });
 
