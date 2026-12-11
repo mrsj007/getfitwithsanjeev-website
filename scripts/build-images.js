@@ -148,18 +148,23 @@ function rewriteImgTag(tag, heroEagerUsed) {
     isFirstHero ||
     key.endsWith("/images/sanjeev-kumar.jpg") ||
     attrs.fetchpriority === "high";
+  const eagerVisible = !eager && attrs.loading === "eager";
   const extra = attrs.draggable ? ' draggable="' + attrs.draggable + '"' : "";
+  let html = picture.renderPicture({
+    src,
+    alt: attrs.alt || "",
+    width: attrs.width || "",
+    height: attrs.height || "",
+    className: attrs.class || "",
+    eager,
+    sizes: picture.sizesFor(key),
+    extra,
+  });
+  if (eagerVisible) {
+    html = html.replace(' loading="lazy" fetchpriority="low"', ' loading="eager" fetchpriority="low"');
+  }
   return {
-    html: picture.renderPicture({
-      src,
-      alt: attrs.alt || "",
-      width: attrs.width || "",
-      height: attrs.height || "",
-      className: attrs.class || "",
-      eager,
-      sizes: picture.sizesFor(key),
-      extra,
-    }),
+    html,
     heroEagerUsed: nextHero,
   };
 }

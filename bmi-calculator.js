@@ -338,6 +338,33 @@ import relatedData from "./content/bmi/related.json";
       if (el) el.disabled = units !== "imperial";
     });
     refreshUnitFields();
+    refreshResultUnits();
+  }
+
+  function refreshResultUnits() {
+    if (!lastResult || !results || results.hidden) return;
+    const rangeNode = document.getElementById("bmi-healthy-range");
+    const distanceNode = document.getElementById("bmi-distance");
+    const measureEl = document.getElementById("bmi-measure-line");
+    if (rangeNode) {
+      rangeNode.textContent =
+        "Healthy weight range for your height: " +
+        healthyRangeText(lastResult.cm, lastResult.category.healthyLow, lastResult.category.healthyHigh) +
+        " (BMI " +
+        lastResult.category.healthyLow +
+        " to " +
+        lastResult.category.healthyHigh +
+        ").";
+    }
+    if (distanceNode) {
+      distanceNode.textContent = distanceText(
+        lastResult.kg,
+        lastResult.cm,
+        lastResult.category.healthyLow,
+        lastResult.category.healthyHigh
+      );
+    }
+    if (measureEl) measureEl.textContent = measureLine(lastResult.kg, lastResult.cm);
   }
 
   unitButtons.forEach(function (btn) {
@@ -465,18 +492,45 @@ import relatedData from "./content/bmi/related.json";
     return "18-29";
   }
 
+  function formatKg(kg) {
+    return round1(kg).toFixed(1) + " kg";
+  }
+
+  function formatLb(kg) {
+    return round1(kg / KG_PER_LB).toFixed(1) + " lb";
+  }
+
   function formatWeight(kg) {
     if (units === "imperial") {
-      return round1(kg / KG_PER_LB) + " lb";
+      return formatLb(kg) + " (" + formatKg(kg) + ")";
     }
-    return round1(kg) + " kg";
+    return formatKg(kg) + " (" + formatLb(kg) + ")";
+  }
+
+  function formatWeightRange(lowKg, highKg) {
+    if (units === "imperial") {
+      return formatLb(lowKg) + " to " + formatLb(highKg) + " (" + formatKg(lowKg) + " to " + formatKg(highKg) + ")";
+    }
+    return formatKg(lowKg) + " to " + formatKg(highKg) + " (" + formatLb(lowKg) + " to " + formatLb(highKg) + ")";
+  }
+
+  function formatHeight(cm) {
+    const parts = cmToFeetInches(cm);
+    const metric = round1(cm).toFixed(1) + " cm";
+    const imperial = parts.ft + " ft " + round1(parts.inches).toFixed(1) + " in";
+    if (units === "imperial") return imperial + " (" + metric + ")";
+    return metric + " (" + imperial + ")";
+  }
+
+  function measureLine(kg, cm) {
+    return "Height " + formatHeight(cm) + ", weight " + formatWeight(kg) + ".";
   }
 
   function healthyRangeText(cm, low, high) {
     const m = cm / 100;
     const lowKg = low * m * m;
     const highKg = high * m * m;
-    return formatWeight(lowKg) + " to " + formatWeight(highKg);
+    return formatWeightRange(lowKg, highKg);
   }
 
   /** Distance from actual kg to the healthy band that is displayed (not from rounded BMI). */
@@ -1008,6 +1062,8 @@ import relatedData from "./content/bmi/related.json";
         ").";
     }
     if (distanceEl) distanceEl.textContent = payload.distance;
+    const measureEl = document.getElementById("bmi-measure-line");
+    if (measureEl) measureEl.textContent = measureLine(payload.kg, payload.cm);
     updateGauge(payload.bmi, payload.category.label, payload.southAsian);
     highlightAgeBand(payload.band);
     renderGuidance(payload.category.guidanceKey, payload.band);

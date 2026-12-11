@@ -1972,6 +1972,341 @@
     if (seeAllEl) seeAllEl.addEventListener("click", clearFilter);
   }
 
+  const transformRows = Array.from(document.querySelectorAll(".transform-row"));
+  if (transformRows.length) {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const rows = [];
+    let frameId = 0;
+    let lastFrame = 0;
+
+    function reducedMotion() {
+      return motionQuery.matches;
+    }
+
+    function startFrames() {
+      if (frameId || document.hidden || reducedMotion()) return;
+      lastFrame = 0;
+      frameId = window.requestAnimationFrame(runFrames);
+    }
+
+    function runFrames(now) {
+      frameId = 0;
+      if (document.hidden || reducedMotion()) return;
+      const dt = lastFrame ? Math.min(48, now - lastFrame) : 16.67;
+      lastFrame = now;
+      let keepGoing = false;
+      rows.forEach(function (row) {
+        if (row.tick(dt)) keepGoing = true;
+      });
+      if (keepGoing) frameId = window.requestAnimationFrame(runFrames);
+    }
+
+    transformRows.forEach(function (section, index) {
+      const viewport = section.querySelector(".transform-viewport");
+      const track = section.querySelector(".transform-track");
+      const prevBtn = section.querySelector(".transform-prev");
+      const nextBtn = section.querySelector(".transform-next");
+      const pauseBtn = section.querySelector(".transform-pause");
+      if (!viewport || !track || !prevBtn || !nextBtn || !pauseBtn) return;
+
+      const speed = index === 0 ? 34 : 38;
+      const pauseName = index === 0 ? "fat loss results" : "muscle gain results";
+      const cards = Array.from(track.children);
+      cards.forEach(function (card, cardIndex) {
+        card.dataset.order = String(cardIndex);
+      });
+
+      let offset = 0;
+      let visible = false;
+      let hovering = false;
+      let focused = false;
+      let dragging = false;
+      let pointerActive = false;
+      let userPaused = false;
+      let resumeAt = 0;
+      let snapAnim = null;
+      let axis = null;
+      let startX = 0;
+      let startY = 0;
+      let startOffset = 0;
+      let moved = false;
+
+      function gapSize() {
+        return parseFloat(getComputedStyle(track).gap) || 16;
+      }
+
+      function cardStep() {
+        const card = track.firstElementChild;
+        return (card ? card.offsetWidth : 0) + gapSize();
+      }
+
+      function maxOffset() {
+        return Math.max(0, track.scrollWidth - viewport.clientWidth);
+      }
+
+      function atStart() {
+        const first = track.firstElementChild;
+        return offset <= 0.5 && first && first.dataset.order === "0";
+      }
+
+      function atEnd() {
+        const last = track.lastElementChild;
+        const lastOrder = String(cards.length - 1);
+        return offset >= maxOffset() - 0.5 && last && last.dataset.order === lastOrder;
+      }
+
+      function updateButtons() {
+        if (reducedMotion()) {
+          prevBtn.disabled = viewport.scrollLeft <= 1;
+          nextBtn.disabled = viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 1;
+          return;
+        }
+        prevBtn.disabled = atStart();
+        nextBtn.disabled = atEnd();
+      }
+
+      function apply() {
+        track.style.transform = "translate3d(" + -offset + "px, 0, 0)";
+        updateButtons();
+      }
+
+      function setMoving(on) {
+        track.classList.toggle("is-moving", on);
+      }
+
+      function canDrift() {
+        return (
+          !reducedMotion() &&
+          !userPaused &&
+          visible &&
+          !document.hidden &&
+          !hovering &&
+          !focused &&
+          !pointerActive &&
+          !dragging &&
+          !snapAnim &&
+          performance.now() >= resumeAt
+        );
+      }
+
+      function pauseForInteraction(delay) {
+        resumeAt = performance.now() + (delay == null ? 4000 : delay);
+        setMoving(false);
+        startFrames();
+      }
+
+      function resumeSoon() {
+        resumeAt = 0;
+        startFrames();
+      }
+
+      function snapTarget(value) {
+        const step = cardStep();
+        const max = maxOffset();
+        if (step <= 0) return 0;
+        let snapped = Math.round(value / step) * step;
+        if (Math.abs(max - value) < Math.abs(snapped - value) || snapped > max) snapped = max;
+        if (snapped < step / 2) snapped = 0;
+        return Math.max(0, Math.min(max, snapped));
+      }
+
+      function animateTo(target) {
+        if (reducedMotion()) {
+          offset = target;
+          apply();
+          return;
+        }
+        snapAnim = { from: offset, to: target, start: performance.now(), dur: 280 };
+        startFrames();
+      }
+
+      function stepBy(direction) {
+        pauseForInteraction(4000);
+        if (reducedMotion()) {
+          viewport.scrollBy({ left: direction * cardStep(), behavior: "auto" });
+          updateButtons();
+          return;
+        }
+        const step = cardStep();
+        let target = offset + direction * step;
+        if (direction > 0) target = Math.min(maxOffset(), target);
+        if (direction < 0) target = Math.max(0, target);
+        animateTo(snapTarget(target));
+      }
+
+      function tick(dt) {
+        if (snapAnim) {
+          const t = Math.min(1, (performance.now() - snapAnim.start) / snapAnim.dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          offset = snapAnim.from + (snapAnim.to - snapAnim.from) * eased;
+          if (t >= 1) {
+            offset = snapAnim.to;
+            snapAnim = null;
+          }
+          apply();
+          setMoving(!!snapAnim || canDrift());
+          return !!snapAnim || canDrift() || (!reducedMotion() && visible && !document.hidden && performance.now() < resumeAt);
+        }
+        if (!canDrift()) {
+          setMoving(false);
+          return !reducedMotion() && visible && !document.hidden && !userPaused && performance.now() < resumeAt;
+        }
+        offset += (speed * dt) / 1000;
+        const step = cardStep();
+        if (step > 0) {
+          while (offset >= step && track.firstElementChild) {
+            track.appendChild(track.firstElementChild);
+            offset -= step;
+          }
+        }
+        apply();
+        setMoving(true);
+        return true;
+      }
+
+      prevBtn.addEventListener("click", function () {
+        stepBy(-1);
+      });
+      nextBtn.addEventListener("click", function () {
+        stepBy(1);
+      });
+      pauseBtn.addEventListener("click", function () {
+        userPaused = !userPaused;
+        pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+        pauseBtn.textContent = userPaused ? "Play" : "Pause";
+        pauseBtn.setAttribute("aria-label", (userPaused ? "Play " : "Pause ") + pauseName);
+        if (!userPaused) resumeSoon();
+        else setMoving(false);
+        startFrames();
+      });
+
+      viewport.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          stepBy(1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          stepBy(-1);
+        }
+      });
+
+      section.addEventListener("pointerenter", function (event) {
+        if (event.pointerType !== "mouse") return;
+        hovering = true;
+        setMoving(false);
+      });
+      section.addEventListener("pointerleave", function (event) {
+        if (event.pointerType !== "mouse") return;
+        hovering = false;
+        if (!focused && !pointerActive) resumeSoon();
+      });
+      section.addEventListener("focusin", function (event) {
+        focused = event.target !== pauseBtn;
+        if (focused) setMoving(false);
+      });
+      section.addEventListener("focusout", function (event) {
+        if (section.contains(event.relatedTarget)) return;
+        focused = false;
+        if (!hovering && !pointerActive) resumeSoon();
+      });
+
+      viewport.addEventListener("wheel", function (event) {
+        pauseForInteraction(4000);
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        offset = Math.max(0, Math.min(maxOffset(), offset + event.deltaX));
+        apply();
+      }, { passive: false });
+
+      viewport.addEventListener("scroll", function () {
+        if (reducedMotion()) updateButtons();
+      }, { passive: true });
+      viewport.addEventListener("pointerdown", function (event) {
+        if (reducedMotion()) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        pointerActive = true;
+        dragging = false;
+        moved = false;
+        axis = null;
+        startX = event.clientX;
+        startY = event.clientY;
+        startOffset = offset;
+        pauseForInteraction(4000);
+        viewport.setPointerCapture(event.pointerId);
+      });
+      viewport.addEventListener("pointermove", function (event) {
+        if (!pointerActive) return;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        if (!axis) {
+          if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+          axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          if (axis === "x") {
+            dragging = true;
+            viewport.classList.add("is-dragging");
+          }
+        }
+        if (axis !== "x") return;
+        moved = true;
+        offset = Math.max(0, Math.min(maxOffset(), startOffset - dx));
+        apply();
+      });
+      function endPointer() {
+        if (!pointerActive) return;
+        pointerActive = false;
+        viewport.classList.remove("is-dragging");
+        if (dragging && moved) animateTo(snapTarget(offset));
+        dragging = false;
+        axis = null;
+        pauseForInteraction(4000);
+      }
+      viewport.addEventListener("pointerup", endPointer);
+      viewport.addEventListener("pointercancel", endPointer);
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visible = entry.isIntersecting;
+            if (visible) startFrames();
+            else setMoving(false);
+          });
+        }, { threshold: 0.2 });
+        observer.observe(section);
+      } else {
+        visible = true;
+      }
+
+      window.addEventListener("resize", function () {
+        offset = Math.max(0, Math.min(maxOffset(), offset));
+        apply();
+      });
+
+      apply();
+      rows.push({ tick: tick });
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        frameId = 0;
+        lastFrame = 0;
+      } else {
+        startFrames();
+      }
+    });
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener("change", function () {
+        if (reducedMotion()) {
+          if (frameId) window.cancelAnimationFrame(frameId);
+          frameId = 0;
+        } else {
+          startFrames();
+        }
+      });
+    }
+    startFrames();
+  }
+
   const blogCards = Array.from(document.querySelectorAll(".blog-card"));
   if (blogCards.length && !reduceBlogMotion && "IntersectionObserver" in window) {
     const cardObserver = new IntersectionObserver(

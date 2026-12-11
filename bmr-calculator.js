@@ -140,6 +140,46 @@ import relatedData from "./content/bmr/related.json";
     return "about " + fmt(round10(n));
   }
 
+  function energyKj(kcalRounded) {
+    return Math.round(kcalRounded * 4.184);
+  }
+
+  function energyPair(n, withAbout) {
+    const kcal = round10(n);
+    return (withAbout ? "about " : "") + fmt(kcal) + " kcal (" + fmt(energyKj(kcal)) + " kJ)";
+  }
+
+  function energyRange(low, high) {
+    const a = round10(low);
+    const b = round10(high);
+    return fmt(a) + " to " + fmt(b) + " kcal (" + fmt(energyKj(a)) + " to " + fmt(energyKj(b)) + " kJ)";
+  }
+
+  function formatKg(kg) {
+    return round1(kg).toFixed(1) + " kg";
+  }
+
+  function formatLb(kg) {
+    return round1(kg / KG_PER_LB).toFixed(1) + " lb";
+  }
+
+  function formatWeight(kg) {
+    if (units === "imperial") return formatLb(kg) + " (" + formatKg(kg) + ")";
+    return formatKg(kg) + " (" + formatLb(kg) + ")";
+  }
+
+  function formatHeight(cm) {
+    const parts = cmToFeetInches(cm);
+    const metric = round1(cm).toFixed(1) + " cm";
+    const imperial = parts.ft + " ft " + round1(parts.inches).toFixed(1) + " in";
+    if (units === "imperial") return imperial + " (" + metric + ")";
+    return metric + " (" + imperial + ")";
+  }
+
+  function measureLine(kg, cm) {
+    return "Height " + formatHeight(cm) + ", weight " + formatWeight(kg) + ".";
+  }
+
   window.__bmrTest = {
     mifflin: mifflin,
     katchMcArdle: katchMcArdle,
@@ -433,6 +473,7 @@ import relatedData from "./content/bmr/related.json";
       el.disabled = units !== "imperial";
     });
     refreshUnitFields();
+    if (lastResult && results && !results.hidden) showResult(lastResult, { moveFocus: false, scroll: false });
   }
 
   unitButtons.forEach(function (btn) {
@@ -662,11 +703,11 @@ import relatedData from "./content/bmr/related.json";
     const plan = result.plan;
     const range = displayRange(plan, result.bmr);
     if (plan.effective === "maintain") {
-      return { label: "Starting point: maintain", value: "about " + fmt(round10(result.tdee)) + " kcal a day" };
+      return { label: "Starting point: maintain", value: "about " + energyPair(result.tdee, false) + " a day" };
     }
     return {
       label: "Starting range: " + GOALS[plan.effective].toLowerCase(),
-      value: fmt(range.low) + " to " + fmt(range.high) + " kcal a day",
+      value: energyRange(range.low, range.high) + " a day",
     };
   }
 
@@ -674,12 +715,12 @@ import relatedData from "./content/bmr/related.json";
     const act = ACTIVITY[result.input.activity].label.toLowerCase();
     let text =
       "At complete rest your body uses " +
-      about(result.bmr) +
-      " kcal a day. With your " +
+      energyPair(result.bmr, true) +
+      " a day. With your " +
       act +
       " week, you burn " +
-      about(result.tdee) +
-      " kcal a day in total.";
+      energyPair(result.tdee, true) +
+      " a day in total.";
     if (result.plan.effective === "lose") text += " A gentle fat-loss range sits a little below that, never below your BMR.";
     if (result.plan.effective === "build") text += " A small step above that supports building muscle.";
     return text;
@@ -689,7 +730,10 @@ import relatedData from "./content/bmr/related.json";
     lastResult = result;
     const goal = goalText(result);
     setText("bmr-value", fmt(round10(result.bmr)));
-    setText("bmr-tdee", "about " + fmt(round10(result.tdee)) + " kcal a day");
+    const bmrUnit = results.querySelector(".bmi-category");
+    if (bmrUnit) bmrUnit.textContent = "kcal a day at rest (" + fmt(energyKj(round10(result.bmr))) + " kJ a day)";
+    setText("bmr-tdee", "about " + energyPair(result.tdee, false) + " a day");
+    setText("bmr-measure-line", measureLine(result.input.kg, result.input.cm));
     setText("bmr-goal-label", goal.label);
     setText("bmr-goal-range", goal.value);
     setText("bmr-sentence", sentenceFor(result));
@@ -706,7 +750,7 @@ import relatedData from "./content/bmr/related.json";
     setText(
       "bmr-formula-note",
       result.formula === "katch"
-        ? "Shown: Katch-McArdle, which uses your body fat. Mifflin-St Jeor gives " + about(result.mifflin) + " kcal a day."
+        ? "Shown: Katch-McArdle, which uses your body fat. Mifflin-St Jeor gives " + energyPair(result.mifflin, true) + " a day."
         : "Shown: Mifflin-St Jeor, the usual formula for adults. Add body fat under Advanced to compare Katch-McArdle."
     );
     setText("bmr-age-line", guidanceData.ageBands[result.band].line);
@@ -723,7 +767,7 @@ import relatedData from "./content/bmr/related.json";
     updateSummaryField();
 
     liveRegion.textContent =
-      "Your BMR is " + about(result.bmr) + " calories a day. Estimated daily calories " + about(result.tdee) + ".";
+      "Your BMR is " + energyPair(result.bmr, true) + " a day. Estimated daily calories " + energyPair(result.tdee, true) + " a day.";
 
     if (opts.moveFocus) {
       resultFocus.focus();
@@ -902,20 +946,20 @@ import relatedData from "./content/bmr/related.json";
           "<span><strong>" +
           esc(p.name) +
           "</strong> " +
-          esc(about(p.value)) +
-          " kcal (" +
+          esc(energyPair(p.value, true)) +
+          " (" +
           pct(p.value) +
           ")</span></li>"
         );
       })
       .join("");
     $("bmr-split-table").innerHTML = tableHtml(
-      ["Part", "kcal a day", "Share"],
+      ["Part", "Energy a day", "Share"],
       parts
         .map(function (p) {
-          return [p.name, about(p.value), pct(p.value)];
+          return [p.name, energyPair(p.value, true), pct(p.value)];
         })
-        .concat([["Total daily calories (TDEE)", about(total), "100%"]])
+        .concat([["Total daily calories (TDEE)", energyPair(total, true), "100%"]])
     );
   }
 
@@ -1009,10 +1053,15 @@ import relatedData from "./content/bmr/related.json";
       ". A dashed line at the BMR marks the level the goal never goes below.";
     wrap.innerHTML = svgOpen(width, height, label) + body + "</svg>";
     $("bmr-ladder-table").innerHTML = tableHtml(
-      ["Level", "kcal a day"],
-      rows.map(function (r) {
-        return [r.name, r.value];
-      })
+      ["Level", "Energy a day"],
+      [
+        ["BMR", energyPair(result.bmr, true)],
+        ["Maintenance (TDEE)", energyPair(result.tdee, true)],
+        [
+          goalName,
+          plan.effective === "maintain" ? energyPair(result.tdee, true) : energyRange(range.low, range.high),
+        ],
+      ]
     );
   }
 
@@ -1107,7 +1156,13 @@ import relatedData from "./content/bmr/related.json";
     } else {
       rows[ticks.indexOf(input.age)][0] = input.age + " (you)";
     }
-    $("bmr-age-table").innerHTML = tableHtml(["Age", "Estimated BMR, kcal a day"], rows);
+    $("bmr-age-table").innerHTML = tableHtml(
+      ["Age", "Estimated BMR"],
+      rows.map(function (row) {
+        const numeric = parseFloat(String(row[1]).replace(/[^0-9.]/g, ""));
+        return [row[0], Number.isFinite(numeric) ? energyPair(numeric, true) : row[1]];
+      })
+    );
     $("bmr-age-katch-note").hidden = result.formula !== "katch";
   }
 
@@ -1264,9 +1319,13 @@ import relatedData from "./content/bmr/related.json";
       lastResult.band +
       ". BMR: " +
       about(lastResult.bmr) +
-      " kcal. TDEE: " +
+      " kcal (" +
+      fmt(energyKj(round10(lastResult.bmr))) +
+      " kJ). TDEE: " +
       about(lastResult.tdee) +
-      " kcal. Goal: " +
+      " kcal (" +
+      fmt(energyKj(round10(lastResult.tdee))) +
+      " kJ). Goal: " +
       GOALS[lastResult.plan.effective] +
       ". Units: " +
       lastResult.input.units +
