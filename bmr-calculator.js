@@ -201,6 +201,13 @@ import relatedData from "./content/bmr/related.json";
     heightSide: "metric",
     weightSide: "metric",
   };
+  const typed = {
+    heightCm: "",
+    weightKg: "",
+    heightFt: "",
+    heightIn: "",
+    weightLb: "",
+  };
 
   function round1(n) {
     return Math.round(n * 10) / 10;
@@ -232,6 +239,56 @@ import relatedData from "./content/bmr/related.json";
     measure.kg = NaN;
     measure.heightSide = "metric";
     measure.weightSide = "metric";
+    typed.heightCm = "";
+    typed.weightKg = "";
+    typed.heightFt = "";
+    typed.heightIn = "";
+    typed.weightLb = "";
+  }
+
+  function rememberTyped() {
+    typed.heightCm = heightCm ? heightCm.value : "";
+    typed.weightKg = weightKg ? weightKg.value : "";
+    typed.heightFt = heightFt ? heightFt.value : "";
+    typed.heightIn = heightIn ? heightIn.value : "";
+    typed.weightLb = weightLb ? weightLb.value : "";
+  }
+
+  function refreshUnitFields() {
+    if (measure.heightSide === "metric") {
+      if (heightCm) heightCm.value = typed.heightCm;
+      if (!Number.isFinite(measure.cm) || measure.cm <= 0) {
+        if (heightFt) heightFt.value = "";
+        if (heightIn) heightIn.value = "";
+      } else {
+        const parts = cmToFeetInches(measure.cm);
+        if (heightFt) heightFt.value = String(parts.ft);
+        if (heightIn) heightIn.value = format1(parts.inches);
+      }
+    } else {
+      if (heightFt) heightFt.value = typed.heightFt;
+      if (heightIn) heightIn.value = typed.heightIn;
+      if (!Number.isFinite(measure.cm) || measure.cm <= 0) {
+        if (heightCm) heightCm.value = "";
+      } else if (heightCm) {
+        heightCm.value = format1(measure.cm);
+      }
+    }
+    if (measure.weightSide === "metric") {
+      if (weightKg) weightKg.value = typed.weightKg;
+      if (!Number.isFinite(measure.kg) || measure.kg <= 0) {
+        if (weightLb) weightLb.value = "";
+      } else if (weightLb) {
+        weightLb.value = format1(measure.kg / KG_PER_LB);
+      }
+    } else {
+      if (weightLb) weightLb.value = typed.weightLb;
+      if (!Number.isFinite(measure.kg) || measure.kg <= 0) {
+        if (weightKg) weightKg.value = "";
+      } else if (weightKg) {
+        weightKg.value = format1(measure.kg);
+      }
+    }
   }
 
   function cmToFeetInches(cm) {
@@ -246,6 +303,7 @@ import relatedData from "./content/bmr/related.json";
   }
 
   function syncHeightFromMetric() {
+    typed.heightCm = heightCm ? heightCm.value : "";
     const reading = fieldNumber(heightCm);
     measure.heightSide = "metric";
     if (reading.empty || !Number.isFinite(reading.value) || reading.value <= 0) {
@@ -261,6 +319,8 @@ import relatedData from "./content/bmr/related.json";
   }
 
   function syncHeightFromImperial() {
+    typed.heightFt = heightFt ? heightFt.value : "";
+    typed.heightIn = heightIn ? heightIn.value : "";
     const ftReading = fieldNumber(heightFt);
     const inReading = fieldNumber(heightIn);
     measure.heightSide = "imperial";
@@ -292,6 +352,7 @@ import relatedData from "./content/bmr/related.json";
   }
 
   function syncWeightFromMetric() {
+    typed.weightKg = weightKg ? weightKg.value : "";
     const reading = fieldNumber(weightKg);
     measure.weightSide = "metric";
     if (reading.empty || !Number.isFinite(reading.value) || reading.value <= 0) {
@@ -304,6 +365,7 @@ import relatedData from "./content/bmr/related.json";
   }
 
   function syncWeightFromImperial() {
+    typed.weightLb = weightLb ? weightLb.value : "";
     const reading = fieldNumber(weightLb);
     measure.weightSide = "imperial";
     if (reading.empty || !Number.isFinite(reading.value) || reading.value <= 0) {
@@ -362,11 +424,15 @@ import relatedData from "./content/bmr/related.json";
       btn.setAttribute("aria-pressed", active ? "true" : "false");
       btn.classList.toggle("is-active", active);
     });
-    metricFields.hidden = false;
-    imperialFields.hidden = false;
-    [heightCm, weightKg, heightFt, heightIn, weightLb].forEach(function (el) {
-      el.disabled = false;
+    metricFields.hidden = units !== "metric";
+    imperialFields.hidden = units !== "imperial";
+    [heightCm, weightKg].forEach(function (el) {
+      el.disabled = units !== "metric";
     });
+    [heightFt, heightIn, weightLb].forEach(function (el) {
+      el.disabled = units !== "imperial";
+    });
+    refreshUnitFields();
   }
 
   unitButtons.forEach(function (btn) {
@@ -431,7 +497,7 @@ import relatedData from "./content/bmr/related.json";
     if (!radioValue("sex")) mark(form.querySelector('input[name="sex"]'), "bmr-sex-error", "Choose female or male.");
 
     const metric = toMetric();
-    if (measure.heightSide === "imperial") {
+    if (units === "imperial") {
       const ft = parseFloat(heightFt.value);
       const inches = parseFloat(heightIn.value);
       if (!Number.isFinite(ft) || ft < 3 || ft > 7 || !Number.isFinite(inches) || inches < 0 || inches >= 12) {
@@ -439,15 +505,16 @@ import relatedData from "./content/bmr/related.json";
       } else if (metric.cm < 120 || metric.cm > 230) {
         mark(heightFt, "bmr-height-imperial-error", "That height is outside 120-230 cm. Check the numbers.");
       }
-    } else if (!Number.isFinite(metric.cm) || metric.cm < 120 || metric.cm > 230) {
-      mark(heightCm, "bmr-height-cm-error", "Enter height between 120 and 230 cm.");
-    }
-    if (measure.weightSide === "imperial") {
       if (!Number.isFinite(metric.kg) || metric.kg < 30 || metric.kg > 300) {
         mark(weightLb, "bmr-weight-lb-error", "Enter weight between about 66 and 660 lb.");
       }
-    } else if (!Number.isFinite(metric.kg) || metric.kg < 30 || metric.kg > 300) {
-      mark(weightKg, "bmr-weight-kg-error", "Enter weight between 30 and 300 kg.");
+    } else {
+      if (!Number.isFinite(metric.cm) || metric.cm < 120 || metric.cm > 230) {
+        mark(heightCm, "bmr-height-cm-error", "Enter height between 120 and 230 cm.");
+      }
+      if (!Number.isFinite(metric.kg) || metric.kg < 30 || metric.kg > 300) {
+        mark(weightKg, "bmr-weight-kg-error", "Enter weight between 30 and 300 kg.");
+      }
     }
 
     if (!radioValue("activity")) {
@@ -558,6 +625,8 @@ import relatedData from "./content/bmr/related.json";
     }
     if (!data.weightLb && Number.isFinite(measure.kg)) writeIfIdle(weightLb, format1(measure.kg / KG_PER_LB));
     fillMissingUnitsFromMeasure();
+    rememberTyped();
+    setUnits(data.units === "imperial" ? "imperial" : "metric");
   }
 
   /* ───── Result states: exactly one of empty, under-18 or result is visible ───── */

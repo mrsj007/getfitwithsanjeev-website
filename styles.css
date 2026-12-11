@@ -2062,9 +2062,9 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
 }
 
 .transform-columns {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 .transform-column {
@@ -2081,6 +2081,7 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
   display: grid;
   gap: 1.25rem;
   grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
 }
 
 .transform-column .transform-grid {
@@ -2093,6 +2094,7 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
   flex-direction: column;
   min-width: 0;
   max-width: 100%;
+  height: 100%;
   background: var(--cream);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -2868,7 +2870,7 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
 
   .transform-grid,
   .transform-column .transform-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .feature-row {
@@ -3144,14 +3146,14 @@ html.booking-motion .booking-steps .booking-reveal:nth-child(3) {
   }
 
   .transform-columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    gap: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
   }
 
   .transform-grid,
   .transform-column .transform-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .photo-card {

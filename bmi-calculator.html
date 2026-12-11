@@ -272,7 +272,7 @@
                     <p class="bmi-field-error" id="bmi-age-error" hidden role="alert"></p>
                   </div>
 
-                  <p class="bmi-unit-sync-note" id="bmi-unit-sync-note">Type metric or imperial. The other units fill in as you type.</p>
+                  <p class="bmi-unit-sync-note" id="bmi-unit-sync-note">Switch between Metric and Imperial any time. Your numbers convert automatically.</p>
 
                   <div id="bmi-metric-fields" class="bmi-fields" aria-describedby="bmi-unit-sync-note">
                     <div class="bmi-field">
@@ -307,7 +307,7 @@
                     </div>
                   </div>
 
-                  <div id="bmi-imperial-fields" class="bmi-fields">
+                  <div id="bmi-imperial-fields" class="bmi-fields" hidden>
                     <div class="bmi-field">
                       <span id="bmi-height-imperial-label">Height</span>
                       <div class="bmi-imperial-row">
@@ -321,6 +321,7 @@
                             min="3"
                             max="7"
                             step="1"
+                            disabled
                             aria-describedby="bmi-height-imperial-error"
                           />
                         </div>
@@ -334,6 +335,7 @@
                             min="0"
                             max="11.9"
                             step="0.1"
+                            disabled
                             aria-describedby="bmi-height-imperial-error"
                           />
                         </div>
@@ -350,6 +352,7 @@
                         min="66"
                         max="660"
                         step="0.1"
+                        disabled
                         aria-describedby="bmi-weight-lb-error"
                       />
                       <p class="bmi-field-error" id="bmi-weight-lb-error" hidden role="alert"></p>
