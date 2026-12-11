@@ -1978,6 +1978,18 @@
     const rows = [];
     let frameId = 0;
     let lastFrame = 0;
+    let pageScrolling = false;
+    let pageScrollTimer = 0;
+
+    window.addEventListener("scroll", function () {
+      pageScrolling = true;
+      if (pageScrollTimer) window.clearTimeout(pageScrollTimer);
+      pageScrollTimer = window.setTimeout(function () {
+        pageScrolling = false;
+        pageScrollTimer = 0;
+        startFrames();
+      }, 150);
+    }, { passive: true });
 
     function reducedMotion() {
       return motionQuery.matches;
@@ -2024,6 +2036,11 @@
       let pointerActive = false;
       let userPaused = false;
       let resumeAt = 0;
+      let pace = 1;
+      let paceTarget = 1;
+      let paceFrom = 1;
+      let paceStart = 0;
+      let paceDur = 400;
       let snapAnim = null;
       let axis = null;
       let startX = 0;
@@ -2074,19 +2091,38 @@
         track.classList.toggle("is-moving", on);
       }
 
+      function hoverBlocks() {
+        return hovering && !pageScrolling;
+      }
+
       function canDrift() {
         return (
           !reducedMotion() &&
           !userPaused &&
           visible &&
           !document.hidden &&
-          !hovering &&
+          !hoverBlocks() &&
           !focused &&
-          !pointerActive &&
           !dragging &&
           !snapAnim &&
           performance.now() >= resumeAt
         );
+      }
+
+      function setPaceTarget(next, duration) {
+        if (paceTarget === next) return;
+        paceFrom = pace;
+        paceTarget = next;
+        paceStart = performance.now();
+        paceDur = duration;
+      }
+
+      function updatePace(now) {
+        if (pace === paceTarget) return false;
+        const t = Math.min(1, (now - paceStart) / paceDur);
+        pace = paceFrom + (paceTarget - paceFrom) * t;
+        if (t >= 1) pace = paceTarget;
+        return pace !== paceTarget;
       }
 
       function pauseForInteraction(delay) {
@@ -2147,11 +2183,24 @@
           setMoving(!!snapAnim || canDrift());
           return !!snapAnim || canDrift() || (!reducedMotion() && visible && !document.hidden && performance.now() < resumeAt);
         }
-        if (!canDrift()) {
+        if (userPaused) {
+          pace = 0;
+          paceTarget = 0;
           setMoving(false);
-          return !reducedMotion() && visible && !document.hidden && !userPaused && performance.now() < resumeAt;
+          return false;
         }
-        offset += (speed * dt) / 1000;
+        const drifting = canDrift();
+        setPaceTarget(drifting ? 1 : 0, drifting ? 400 : 300);
+        const easing = updatePace(performance.now());
+        if (pace <= 0 && !drifting) {
+          setMoving(false);
+          return easing || (!reducedMotion() && visible && !document.hidden && performance.now() < resumeAt);
+        }
+        if (!visible || document.hidden) {
+          setMoving(false);
+          return false;
+        }
+        offset += (speed * pace * dt) / 1000;
         const step = cardStep();
         if (step > 0) {
           while (offset >= step && track.firstElementChild) {
@@ -2160,8 +2209,8 @@
           }
         }
         apply();
-        setMoving(true);
-        return true;
+        setMoving(pace > 0);
+        return drifting || easing || pace > 0 || (!reducedMotion() && visible && !document.hidden && performance.now() < resumeAt);
       }
 
       prevBtn.addEventListener("click", function () {
@@ -2193,27 +2242,32 @@
       section.addEventListener("pointerenter", function (event) {
         if (event.pointerType !== "mouse") return;
         hovering = true;
-        setMoving(false);
+        if (!pageScrolling) startFrames();
       });
       section.addEventListener("pointerleave", function (event) {
         if (event.pointerType !== "mouse") return;
         hovering = false;
-        if (!focused && !pointerActive) resumeSoon();
+        if (!focused && !dragging && performance.now() >= resumeAt) resumeSoon();
       });
       section.addEventListener("focusin", function (event) {
         focused = event.target !== pauseBtn;
-        if (focused) setMoving(false);
+        if (focused) startFrames();
       });
       section.addEventListener("focusout", function (event) {
         if (section.contains(event.relatedTarget)) return;
         focused = false;
-        if (!hovering && !pointerActive) resumeSoon();
+        if (!hoverBlocks() && !dragging && performance.now() >= resumeAt) resumeSoon();
       });
 
       viewport.addEventListener("wheel", function (event) {
-        pauseForInteraction(4000);
         if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
         event.preventDefault();
+        pauseForInteraction(4000);
+        if (reducedMotion()) {
+          viewport.scrollLeft += event.deltaX;
+          updateButtons();
+          return;
+        }
         offset = Math.max(0, Math.min(maxOffset(), offset + event.deltaX));
         apply();
       }, { passive: false });
@@ -2231,9 +2285,8 @@
         startX = event.clientX;
         startY = event.clientY;
         startOffset = offset;
-        pauseForInteraction(4000);
-        viewport.setPointerCapture(event.pointerId);
-      });
+        viewport.dataset.pointerId = String(event.pointerId);
+      }, { passive: true });
       viewport.addEventListener("pointermove", function (event) {
         if (!pointerActive) return;
         const dx = event.clientX - startX;
@@ -2244,24 +2297,29 @@
           if (axis === "x") {
             dragging = true;
             viewport.classList.add("is-dragging");
+            pauseForInteraction(4000);
+            const pointerId = Number(viewport.dataset.pointerId);
+            if (Number.isFinite(pointerId)) viewport.setPointerCapture(pointerId);
+          } else {
+            pointerActive = false;
           }
         }
         if (axis !== "x") return;
         moved = true;
         offset = Math.max(0, Math.min(maxOffset(), startOffset - dx));
         apply();
-      });
+      }, { passive: true });
       function endPointer() {
         if (!pointerActive) return;
         pointerActive = false;
         viewport.classList.remove("is-dragging");
         if (dragging && moved) animateTo(snapTarget(offset));
+        if (dragging) pauseForInteraction(4000);
         dragging = false;
         axis = null;
-        pauseForInteraction(4000);
       }
-      viewport.addEventListener("pointerup", endPointer);
-      viewport.addEventListener("pointercancel", endPointer);
+      viewport.addEventListener("pointerup", endPointer, { passive: true });
+      viewport.addEventListener("pointercancel", endPointer, { passive: true });
 
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(function (entries) {
@@ -2270,7 +2328,7 @@
             if (visible) startFrames();
             else setMoving(false);
           });
-        }, { threshold: 0.2 });
+        }, { threshold: 0 });
         observer.observe(section);
       } else {
         visible = true;
