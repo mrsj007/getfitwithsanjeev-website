@@ -3,7 +3,7 @@ title: "Creatine Basics: What It Is and Who Might Consider It"
 slug: creatine-basics-for-beginners
 description: "Curious about creatine? Learn what it does, what the research says, who might consider it, and what to check with your doctor first."
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-11
 categories: ["Supplementation > Performance Enhancement", "Workout > Strength"]
 tags: ["creatine", "supplements", "strength", "performance"]
 status: published
@@ -76,8 +76,9 @@ If you and your doctor decide it is right for you, a few practical points:
 
 1. **Look for plain creatine monohydrate.** It is the form with the most research behind it.
 2. **Check for independent testing.** Look for third-party testing seals, since supplements are not tightly checked before sale.
-3. **Skip the mega-blends.** Products with long ingredient lists add cost and unknowns.
-4. **Follow the label and your doctor's guidance.** More is not better.
+3. **Try to buy pharmaceutical-grade products.** Look for a Health Canada product number (NPN) on the label and a maker that follows good manufacturing practices. "Pharmaceutical grade" on its own is a marketing phrase, not an official rating, so check for the NPN and testing seals too.
+4. **Skip the mega-blends.** Products with long ingredient lists add cost and unknowns.
+5. **Follow the label and your doctor's guidance.** More is not better.
 
 ## Everyday habits that matter more
 
