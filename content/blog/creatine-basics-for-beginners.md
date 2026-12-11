@@ -8,7 +8,7 @@ categories: ["Supplementation > Performance Enhancement", "Workout > Strength"]
 tags: ["creatine", "supplements", "strength", "performance"]
 status: published
 reviewedBy: "Sanjeev Kumar"
-reviewedOn: 2026-11-17
+reviewedOn: 2026-12-11
 image: "/images/blog/creatine-basics-for-beginners.jpg"
 imageAlt: "A woman in a white sports bra holds a barbell across her shoulders in a deep squat in a dim gym."
 keyTakeaways:
